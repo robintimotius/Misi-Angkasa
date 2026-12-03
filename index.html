@@ -666,6 +666,31 @@ body.dream h1,body.dream #s2 h1{padding:.06em .14em .2em;margin:-.06em -.14em -.
 #g4.wf-out{animation:wfSuck 1s cubic-bezier(.6,0,.9,.4) forwards}
 @keyframes wfSuck{to{opacity:0;transform:scale(1.16);filter:blur(3px)}}
 body.warping #dream{transition-duration:.5s}
+
+/* ===== REVISI 11: tombol kembali Misi 3 + tampilan HP lebih tenang ===== */
+#pdet .pd-top{position:sticky;top:0;z-index:6;display:flex;justify-content:flex-start;padding:10px 0 12px}
+#pdet .pd-back{display:inline-flex;align-items:center;gap:9px;min-height:0;padding:8px 18px 8px 9px;font:600 .92rem var(--fb,'Exo 2',sans-serif);letter-spacing:.01em;color:var(--tx);background:rgba(8,12,24,.52);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--ac);border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.06);transition:transform .15s,background .2s}
+#pdet .pd-back svg{width:26px;height:26px;flex:none;padding:5px;box-sizing:border-box;border-radius:50%;background:var(--ac);color:#10162a}
+#pdet .pd-back:hover{filter:none;background:rgba(8,12,24,.7);transform:translateX(-2px)}
+#pdet .pd-back:active{transform:scale(.96)}
+#pdet[data-t="2"] .pd-back{background:rgba(255,255,255,.78);box-shadow:0 6px 18px rgba(31,98,184,.22)}
+#pdet[data-t="2"] .pd-back svg{color:#fff}
+#pdet .pd-bottom{display:flex;justify-content:center;margin-top:22px}
+#pdet .pd-bottom .pd-back{padding:10px 24px 10px 11px;font-size:1rem}
+@media(max-width:779px){
+  body:not(.home):not(.dream) .planet,body:not(.home):not(.dream) #props{display:none}
+  body:not(.home):not(.dream) #app{padding:14px 14px}
+  body:not(.home):not(.dream) .screen{gap:12px}
+  #g1 h1,#g2 h1,#g4 h1{font-size:1.8rem}
+  #g3{gap:10px}
+  #g3 h1{font-size:1.55rem}
+  #g3 .planet-intro{display:none}
+  #g3 .tag{font-size:.82rem}
+  #g3 #explore-hint{font-size:.88rem}
+  #space3d{height:max(300px,calc(100vh - 350px));height:max(300px,calc(100svh - 350px))}
+  .pl-label{font-size:.62rem;padding:2px 7px}
+  .space-hint{font-size:.72rem;bottom:6px}
+}
 </style>
 </head>
 <body class="home">
@@ -828,7 +853,7 @@ body.warping #dream{transition-duration:.5s}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // ====== ISI DI SINI ======
-const NAMA = 'Karin 🫣';              // nama dia, contoh: 'KARIN'
+const NAMA = 'Karin ☺️';              // nama dia, contoh: 'KARIN'
 const NOTIF_TOPIC = 'misi-angkasa-14c40b8bbafe8ced';   // topik rahasia ntfy.sh untuk kabar pilihan dia di opsi terakhir. Kosongkan ('') kalau tidak mau
 const WA   = '6282137376170';  // nomor WA kamu, format 62 tanpa + dan tanpa 0 di depan
 // =========================
@@ -1095,10 +1120,11 @@ function updatePlanetProgress(){
   $('to-mission4').disabled=!(count===5&&$('wrapup').dataset.ack==='1');
   $('explore-hint').textContent=count===5?'Semua planet berhasil dipetakan! Galaksi menyimpan banyak cerita, ya.':'Masih ada '+(5-count)+' planet yang menyimpan rahasia.';
 }
+const BACKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 function buildPanel(i){
   const p=PLANETS[i],d=$('pdet');d.dataset.t=i;
-  d.innerHTML='<div class="pd-fx"></div><div class="pd-in"><div class="pd-top"><button class="ghost" id="fly-back">↩ Terbang kembali</button></div><div class="pd-head"><div class="pd-art">'+alienArt(i)+'</div><div><h2>'+p.name+'</h2><div class="species">'+p.species+'</div><span class="pd-tag">'+TAGS[i]+'</span></div></div><p>'+p.description+'</p><div class="x hb"><h3>Kenalan sama penghuninya</h3><ul><li><b>Orangnya gimana</b>'+HB[i][0]+'</li><li><b>Suka ngapain</b>'+HB[i][1]+'</li><li><b>Mood-nya</b>'+HB[i][2]+'</li></ul></div>'+EX[i]+'</div>';
-  $('fly-back').onclick=leave;d.scrollTop=0;
+  d.innerHTML='<div class="pd-fx"></div><div class="pd-in"><div class="pd-top"><button class="pd-back" id="fly-back">'+BACKI+'<span>Terbang kembali</span></button></div><div class="pd-head"><div class="pd-art">'+alienArt(i)+'</div><div><h2>'+p.name+'</h2><div class="species">'+p.species+'</div><span class="pd-tag">'+TAGS[i]+'</span></div></div><p>'+p.description+'</p><div class="x hb"><h3>Kenalan sama penghuninya</h3><ul><li><b>Orangnya gimana</b>'+HB[i][0]+'</li><li><b>Suka ngapain</b>'+HB[i][1]+'</li><li><b>Mood-nya</b>'+HB[i][2]+'</li></ul></div>'+EX[i]+'<div class="pd-bottom"><button class="pd-back" id="fly-back2">'+BACKI+'<span>Terbang kembali</span></button></div></div>';
+  $('fly-back').onclick=leave;$('fly-back2').onclick=leave;d.scrollTop=0;
 }
 let T=null,wrapShown=false;
 function wrapUp(){if(exploredPlanets.size===5&&!wrapShown){wrapShown=true;$('wrapup').hidden=false;sfx.win();}}
@@ -1190,7 +1216,8 @@ function init3D(){
     requestAnimationFrame(loop);
     if(!$('g3').classList.contains('on'))return;
     const dt=Math.min(.05,(now-(last||now))/1000);last=now;
-    const w=box.clientWidth,h=box.clientHeight;
+    const w=box.clientWidth,h=box.clientHeight,nar=w<560;
+    home.set(0,nar?3.6:1.4,nar?19:15);
     if(w!==w0||h!==h0){w0=w;h0=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
     pl.forEach((p,i)=>{
       p.m.rotation.y+=dt*(.25+i*.06);
@@ -1215,7 +1242,7 @@ function init3D(){
     labels.forEach((l,i)=>{
       if(T.s!=='orbit'){l.style.opacity=0;return;}
       pl[i].h.getWorldPosition(tmp);tmp.y-=pl[i].r*1.3;tmp.project(cam);
-      l.style.opacity=tmp.z<1?1:0;
+      l.style.opacity=(tmp.z<1?1:0)*(nar?Math.max(0,Math.min(1,(21.5-cam.position.distanceTo(tmp))/2.5)):1);
       l.style.transform='translate('+((tmp.x*.5+.5)*w)+'px,'+((-tmp.y*.5+.5)*h)+'px) translate(-50%,0)';
     });
     R.render(sc,cam);
@@ -1516,13 +1543,28 @@ const LAUFEY_VOL = .25;   // volume lagu Laufey: 25% dari audio asli (0 sampai 1
 const MARIAS_VOL = .85;   // volume lagu No One Noticed
 const MARIAS_MULAI = 0;   // detik mulai "No One Noticed"
 const mL = $('mLove'), mM = $('mSad'), mP = $('mPool'); let fadeT = null;
+// HP (terutama iPhone) mengabaikan audio.volume sehingga fade-out "In the Pool" tidak pernah selesai dan lagunya tabrakan.
+// Solusi: di perangkat seperti itu, volume diatur lewat GainNode WebAudio, dan fade memakai level buatan sendiri.
+const songVolOK = (() => { try { const t = new Audio(); t.volume = .5; return t.volume === .5; } catch (e) { return true; } })();
+let songCtx = null; const songGain = new Map();
+function songNode(a) {
+  if (songVolOK) return null;
+  if (!songCtx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; songCtx = new A(); }
+  if (!songGain.has(a)) {
+    try { const s = songCtx.createMediaElementSource(a), g = songCtx.createGain(); g.gain.value = 0; s.connect(g); g.connect(songCtx.destination); songGain.set(a, g); }
+    catch (e) { songGain.set(a, null); }
+  }
+  if (songCtx.state === 'suspended') songCtx.resume();
+  return songGain.get(a);
+}
+function setSongVol(a, v) { const g = songNode(a); if (g) g.gain.value = v; else a.volume = v; }
 function bgm(a, start, vol) {
   [mL, mM].forEach(x => x !== a && x.pause()); poolStop(); clearInterval(fadeT);
-  a.muted = !sfx.on; a.volume = 0;
+  a.muted = !sfx.on; setSongVol(a, 0);
   const seek = () => { try { a.currentTime = start; } catch (e) {} };
   if (a.readyState >= 1) seek(); else a.addEventListener('loadedmetadata', seek, {once: true});
   const p = a.play(); if (p && p.catch) p.catch(() => {});
-  let v = 0; fadeT = setInterval(() => { v = Math.min(vol, v + .03); a.volume = v; if (v >= vol) clearInterval(fadeT); }, 100);
+  let v = 0; fadeT = setInterval(() => { v = Math.min(vol, v + .03); setSongVol(a, v); if (v >= vol) clearInterval(fadeT); }, 100);
 }
 window.bgmMute = m => { mL.muted = m; mM.muted = m; mP.muted = m; ambient.mute(m); };
 $('ok').addEventListener('click', () => bgm(mL, LAUFEY_MULAI, LAUFEY_VOL));
@@ -1639,24 +1681,27 @@ const ambient = (() => {  // bukan musik: gemuruh hampa + dengung dalam + hembus
 })();
 
 // lagu "In the Pool": mulai setelah Misi 4, berhenti saat lagu pilihan di akhir muncul
-let poolT = null, poolWant = false;
+let poolT = null, poolWant = false, poolLvl = 0;
 function poolStart() {
   poolWant = true; clearInterval(poolT);
-  mP.muted = !sfx.on; mP.loop = true; mP.volume = 0;
+  mP.muted = !sfx.on; mP.loop = true; poolLvl = 0; setSongVol(mP, 0);
   try { mP.currentTime = 0; } catch (e) {}
-  const p = mP.play(); if (p && p.catch) p.catch(() => {});
-  let v = 0; poolT = setInterval(() => { v = Math.min(POOL_VOL, v + .01); mP.volume = v; if (v >= POOL_VOL) clearInterval(poolT); }, 100);
+  const p = mP.play(); if (p && p.then) p.then(() => { if (!poolWant) mP.pause(); }).catch(() => {});
+  poolT = setInterval(() => { poolLvl = Math.min(POOL_VOL, poolLvl + .01); setSongVol(mP, poolLvl); if (poolLvl >= POOL_VOL) clearInterval(poolT); }, 100);
 }
 function poolStop() {
   if (!poolWant) return; poolWant = false; clearInterval(poolT);
   poolT = setInterval(() => {
-    const v = Math.max(0, mP.volume - .02); mP.volume = v;
-    if (v <= 0) { clearInterval(poolT); mP.pause(); try { mP.currentTime = 0; } catch (e) {} }
+    poolLvl = Math.max(0, poolLvl - .02); setSongVol(mP, poolLvl);
+    if (poolLvl <= 0) { clearInterval(poolT); mP.pause(); try { mP.currentTime = 0; } catch (e) {} }
   }, 60);
+  setTimeout(() => { if (!poolWant) { clearInterval(poolT); mP.pause(); } }, 2500);   // jaring pengaman: pasti berhenti
 }
+// buka kunci audio di HP pada sentuhan pertama (tombol Launch Mission)
+$('start').addEventListener('click', () => { [mP, mL, mM].forEach(a => songNode(a)); });
 $('start').addEventListener('click', () => ambient.start());
 document.addEventListener('click', () => {
-  ambient.unlock();
+  ambient.unlock(); if (songCtx && songCtx.state === 'suspended') songCtx.resume();
   if (poolWant && mP.paused) { const p = mP.play(); if (p && p.catch) p.catch(() => {}); }
 });
 new MutationObserver(ms => ms.forEach(m => {
