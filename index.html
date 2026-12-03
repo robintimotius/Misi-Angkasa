@@ -678,7 +678,7 @@ body.warping #dream{transition-duration:.5s}
 #pdet .pd-bottom{display:flex;justify-content:center;margin-top:22px}
 #pdet .pd-bottom .pd-back{padding:10px 24px 10px 11px;font-size:1rem}
 @media(max-width:779px){
-  body:not(.home):not(.dream) .planet,body:not(.home):not(.dream) #props{display:none}
+  body[data-scr="g3"] .planet,body[data-scr="g3"] #props,body[data-scr="g4"] .planet,body[data-scr="g4"] #props{display:none}
   body:not(.home):not(.dream) #app{padding:14px 14px}
   body:not(.home):not(.dream) .screen{gap:12px}
   #g1 h1,#g2 h1,#g4 h1{font-size:1.8rem}
@@ -691,6 +691,17 @@ body.warping #dream{transition-duration:.5s}
   .pl-label{font-size:.62rem;padding:2px 7px}
   .space-hint{font-size:.72rem;bottom:6px}
 }
+
+/* ===== REVISI 12: Misi 1 & 2 di HP tidak kosong: planet + satelit bergerak di atas dan bawah ===== */
+@media(max-width:779px){
+  body[data-scr="g1"] .p1,body[data-scr="g2"] .p1{width:150px;height:116px;top:4%;right:-40px;opacity:.9;animation:mFloatA 9s ease-in-out infinite alternate}
+  body[data-scr="g1"] .p2,body[data-scr="g2"] .p2{width:112px;height:112px;bottom:4%;left:-26px;opacity:.9;animation:mFloatB 11s ease-in-out infinite alternate}
+  body[data-scr="g1"] .sat-w,body[data-scr="g2"] .sat-w{top:10vh;width:62px;animation-duration:38s}
+  body[data-scr="g1"] .ast-w,body[data-scr="g2"] .ast-w{bottom:18vh;width:84px;animation-duration:55s}
+  body[data-scr="g1"] .comet,body[data-scr="g2"] .comet{top:16vh}
+}
+@keyframes mFloatA{from{transform:translate(0,-8px) rotate(-3deg)}to{transform:translate(-26px,14px) rotate(3deg)}}
+@keyframes mFloatB{from{transform:translate(0,6px) rotate(2deg)}to{transform:translate(22px,-16px) rotate(-3deg)}}
 </style>
 </head>
 <body class="home">
@@ -861,7 +872,7 @@ const WA   = '6282137376170';  // nomor WA kamu, format 62 tanpa + dan tanpa 0 d
 const $ = id => document.getElementById(id);
 const show = id => {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
-  $(id).classList.add('on');document.body.classList.toggle('home',id==='s0');document.body.classList.toggle('dream',['g5','s2','s3','s4y','s4n'].includes(id));document.body.classList.toggle('joy',id==='s4y');if(id==='g5'){const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),1600);}
+  $(id).classList.add('on');document.body.dataset.scr=id;document.body.classList.toggle('home',id==='s0');document.body.classList.toggle('dream',['g5','s2','s3','s4y','s4n'].includes(id));document.body.classList.toggle('joy',id==='s4y');if(id==='g5'){const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),1600);}
   window.scrollTo(0, 0);
 };
 const wa = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
@@ -1708,8 +1719,20 @@ new MutationObserver(ms => ms.forEach(m => {
   const t = m.target;
   if (!t.classList.contains('screen') || !t.classList.contains('on') || (m.oldValue || '').split(' ').includes('on')) return;
   if (['g1', 'g2', 'g3', 'g4'].includes(t.id)) ambient.start();
-  else if (t.id === 'g5') { ambient.stop(); poolStart(); }
+  else if (t.id === 'g5') { ambient.stop(); if (!poolWant) poolStart(); }
 })).observe($('app'), {attributes: true, attributeFilter: ['class'], subtree: true, attributeOldValue: true});
+
+// "In the Pool" mulai tepat saat roket meluncur (kelas 'launched' muncul di adegan Misi 4)
+let poolPrimed = false;
+function primePool() {   // HP: "buka kunci" lagu saat ada sentuhan, supaya nanti bisa diputar otomatis saat roket meluncur
+  if (poolPrimed) return; poolPrimed = true; mP.muted = true;
+  const p = mP.play(), done = () => { if (!poolWant) { mP.pause(); try { mP.currentTime = 0; } catch (e) {} } mP.muted = !sfx.on; };
+  if (p && p.then) p.then(done).catch(() => { poolPrimed = false; mP.muted = !sfx.on; }); else done();
+}
+$('start').addEventListener('click', primePool);
+$('hold').addEventListener('pointerdown', primePool);
+new MutationObserver(() => { if ($('launch-scene').classList.contains('launched') && !poolWant) { ambient.stop(); poolStart(); } })
+  .observe($('launch-scene'), {attributes: true, attributeFilter: ['class']});
 
 // ===== REVISI 8: properti dreamy di sekitar kartu + bintang jatuh =====
 (function () {
