@@ -1711,10 +1711,11 @@ function poolStop() {
 // buka kunci audio di HP pada sentuhan pertama (tombol Launch Mission)
 $('start').addEventListener('click', () => { [mP, mL, mM].forEach(a => songNode(a)); });
 $('start').addEventListener('click', () => ambient.start());
-document.addEventListener('click', () => {
+const poolRetry = () => {   // cadangan: kalau HP menolak putar otomatis, lagu menyala pada sentuhan berikutnya
   ambient.unlock(); if (songCtx && songCtx.state === 'suspended') songCtx.resume();
   if (poolWant && mP.paused) { const p = mP.play(); if (p && p.catch) p.catch(() => {}); }
-});
+};
+['click', 'pointerup', 'touchend'].forEach(t => document.addEventListener(t, poolRetry));
 new MutationObserver(ms => ms.forEach(m => {
   const t = m.target;
   if (!t.classList.contains('screen') || !t.classList.contains('on') || (m.oldValue || '').split(' ').includes('on')) return;
@@ -1722,17 +1723,15 @@ new MutationObserver(ms => ms.forEach(m => {
   else if (t.id === 'g5') { ambient.stop(); if (!poolWant) poolStart(); }
 })).observe($('app'), {attributes: true, attributeFilter: ['class'], subtree: true, attributeOldValue: true});
 
-// "In the Pool" mulai tepat saat roket meluncur (kelas 'launched' muncul di adegan Misi 4)
+// "In the Pool" mulai setelah Misi 4 benar-benar selesai: begitu tiba di layar Mendarat (setelah roket meluncur dan lompatan hiperspace)
 let poolPrimed = false;
-function primePool() {   // HP: "buka kunci" lagu saat ada sentuhan, supaya nanti bisa diputar otomatis saat roket meluncur
+function primePool() {   // HP: "buka kunci" lagu saat ada sentuhan (tanpa suara), supaya nanti bisa diputar otomatis di layar Mendarat
   if (poolPrimed) return; poolPrimed = true; mP.muted = true;
   const p = mP.play(), done = () => { if (!poolWant) { mP.pause(); try { mP.currentTime = 0; } catch (e) {} } mP.muted = !sfx.on; };
   if (p && p.then) p.then(done).catch(() => { poolPrimed = false; mP.muted = !sfx.on; }); else done();
 }
 $('start').addEventListener('click', primePool);
 $('hold').addEventListener('pointerdown', primePool);
-new MutationObserver(() => { if ($('launch-scene').classList.contains('launched') && !poolWant) { ambient.stop(); poolStart(); } })
-  .observe($('launch-scene'), {attributes: true, attributeFilter: ['class']});
 
 // ===== REVISI 8: properti dreamy di sekitar kartu + bintang jatuh =====
 (function () {
