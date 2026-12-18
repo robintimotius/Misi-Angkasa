@@ -20,9 +20,9 @@
 
 ## Tentang
 
-**Misi Angkasa** adalah pengalaman web interaktif karya Grey. Pemain menyelesaikan rangkaian misi ringan bertema luar angkasa: menangkap bintang, mengikuti tes astronot, menjelajahi galaksi 3D, menyiapkan peluncuran roket, lalu membuka misi rahasia untuk mendapatkan lencana Penjelajah Galaksi.
+**Misi Angkasa** merupakan pengalaman web interaktif. Pemain menyelesaikan rangkaian misi ringan bertema luar angkasa: menangkap bintang, mengikuti tes astronot, menjelajahi galaksi 3D, menyiapkan peluncuran roket, lalu membuka misi rahasia untuk mendapatkan lencana Penjelajah Galaksi.
 
-Proyek portofolio ini menggabungkan antarmuka web, animasi, interaksi permainan, visual 3D, gambar, dan audio dalam satu pengalaman yang dibuka langsung dari browser, tanpa proses *build*.
+Proyek ini menggabungkan antarmuka web, animasi, interaksi permainan, visual 3D, gambar, dan audio dalam satu pengalaman yang dibuka langsung dari browser, tanpa proses *build*.
 
 ## Fitur
 
