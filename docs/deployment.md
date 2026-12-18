@@ -13,7 +13,7 @@ metode publikasi sekaligus.
 
 > Gambar meme hewan dan tiga berkas musik dalam paket ini adalah aset pihak
 > ketiga yang izin publikasinya belum terbukti. Lihat [NOTICE.md](../NOTICE.md).
-> Lisensi MIT hanya mencakup kode asli Grey dan tidak melegalkan publikasi
+> Lisensi MIT hanya mencakup kode asli Misi Angkasa dan tidak melegalkan publikasi
 > aset tersebut.
 
 Sebelum mengunggah ke repositori publik, pilih salah satu:
@@ -128,9 +128,10 @@ Pada halaman utama repositori, klik ikon roda gigi di bagian **About**:
   `browser-game`, `interactive-game`, `space-game`, `indonesia`,
   `github-pages`
 
-Gambar `docs/images/social-preview.png` (1280×640) tidak otomatis menjadi
-pratinjau repositori. Pasang manual melalui **Settings → Social preview →
-Edit → Upload an image...**, lalu pilih berkas tersebut.
+Tangkapan layar `docs/images/misi-angkasa.webp` tidak otomatis menjadi
+pratinjau repositori. Jika ingin memasang pratinjau yang sama, gunakan
+**Settings → Social preview → Edit → Upload an image...**. Konversi ke PNG
+atau JPG bila format WebP tidak didukung.
 
 ## 6. Rilis v1.0.0 (Opsional)
 

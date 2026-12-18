@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="docs/images/banner.png" alt="Misi Angkasa banner" width="100%">
-</p>
-
 <h1 align="center">Misi Angkasa</h1>
 
 <p align="center">
@@ -20,7 +16,7 @@
 
 ## About
 
-**Misi Angkasa** is an interactive web experience by Grey. Players catch stars, take an astronaut test, explore a 3D galaxy, launch a rocket, and unlock a secret mission to earn the Galaxy Explorer badge.
+**Misi Angkasa** is an interactive web experience. Players catch stars, take an astronaut test, explore a 3D galaxy, launch a rocket, and unlock a secret mission to earn the Galaxy Explorer badge.
 
 ## Features
 
@@ -31,9 +27,9 @@
 - **Secret Mission:** Claim the hidden Galaxy Explorer badge.
 - Synthesized WebAudio sound effects, background music, and space-themed animation throughout.
 
-![Misi Angkasa home screen](docs/images/screenshot-home.png)
+## Screenshot
 
-![The 3D galaxy with five planets in Mission 3](docs/images/screenshot-gameplay.png)
+![Misi Angkasa home screen](docs/images/misi-angkasa.webp)
 
 ## Tech Stack
 
@@ -55,6 +51,6 @@ Then open <http://localhost:8000/>.
 
 ## Credits and License
 
-Created by **Grey** ([@robintimotius](https://github.com/robintimotius)). 3D galaxy powered by [Three.js](https://threejs.org/); typography by [Google Fonts](https://fonts.google.com/).
+Project: [@robintimotius](https://github.com/robintimotius). 3D galaxy powered by [Three.js](https://threejs.org/); typography by [Google Fonts](https://fonts.google.com/).
 
-> **Warning:** The MIT License in this repository covers **only Grey's original code, text, and design**. It does **not** cover the animal meme images, music, Three.js, Google Fonts, or any other third-party material. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+> **Warning:** The MIT License in this repository covers **only the original code, text, and design of Misi Angkasa**. It does **not** cover the animal meme images, music, Three.js, Google Fonts, or any other third-party material. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="docs/images/banner.png" alt="Banner Misi Angkasa" width="100%">
-</p>
-
 <h1 align="center">Misi Angkasa</h1>
 
 <p align="center">
@@ -38,11 +34,7 @@ Proyek ini menggabungkan antarmuka web, animasi, interaksi permainan, visual 3D,
 
 ## Tangkapan Layar
 
-![Layar awal Misi Angkasa](docs/images/screenshot-home.png)
-
-![Galaksi 3D lima planet pada Misi 3](docs/images/screenshot-gameplay.png)
-
-![Hasil tes astronot pada Misi 2](docs/images/screenshot-result.png)
+![Layar awal Misi Angkasa](docs/images/misi-angkasa.webp)
 
 ## Cara Bermain
 
@@ -86,7 +78,7 @@ Misi-Angkasa/
 │   └── vendor/              # Three.js r128 (lisensi MIT)
 ├── docs/
 │   ├── deployment.md        # Panduan unggah dan aktivasi GitHub Pages
-│   └── images/              # Banner, social preview, tangkapan layar
+│   └── images/              # Tangkapan layar dan aset dokumentasi
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE
@@ -108,13 +100,13 @@ Langkah rinci, pengaturan About, *social preview*, dan penyelesaian masalah ada 
 
 ## Kredit
 
-- Konsep, kode, dan penyusunan pengalaman: **Grey** ([@robintimotius](https://github.com/robintimotius))
+- Konsep, kode, dan penyusunan pengalaman: [@robintimotius](https://github.com/robintimotius)
 - Galaksi 3D: [Three.js](https://threejs.org/)
 - Tipografi: [Google Fonts](https://fonts.google.com/)
 - Gambar meme hewan dan musik: milik pemegang hak masing-masing. Rinciannya ada di [NOTICE.md](NOTICE.md).
 
 ## Lisensi dan Hak Cipta
 
-> **Peringatan:** Lisensi MIT dalam repositori ini **hanya berlaku untuk kode, teks, dan desain asli karya Grey**. Lisensi tersebut **tidak mencakup** gambar meme, musik, Three.js, Google Fonts, tangkapan layar yang memuat aset tersebut, atau materi pihak ketiga lainnya.
+> **Peringatan:** Lisensi MIT dalam repositori ini **hanya berlaku untuk kode, teks, dan desain asli proyek Misi Angkasa**. Lisensi tersebut **tidak mencakup** gambar meme, musik, Three.js, Google Fonts, tangkapan layar yang memuat aset tersebut, atau materi pihak ketiga lainnya.
 
-Kode asli Grey dilisensikan di bawah [Lisensi MIT](LICENSE). Pengecualian dan status aset pihak ketiga dijelaskan di [NOTICE.md](NOTICE.md). Jangan menganggap gambar meme dan musik dalam proyek ini bebas digunakan atau didistribusikan ulang hanya karena repositori ini bersifat publik.
+Kode asli Misi Angkasa dilisensikan di bawah [Lisensi MIT](LICENSE). Pengecualian dan status aset pihak ketiga dijelaskan di [NOTICE.md](NOTICE.md). Jangan menganggap gambar meme dan musik dalam proyek ini bebas digunakan atau didistribusikan ulang hanya karena repositori ini bersifat publik.
