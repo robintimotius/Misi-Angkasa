@@ -1,0 +1,25 @@
+{
+  "name": "Misi Angkasa",
+  "short_name": "Misi Angkasa",
+  "description": "Game mini interaktif berbahasa Indonesia bertema luar angkasa dengan empat misi dan satu misi rahasia.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#0c0a16",
+  "theme_color": "#0c0a16",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

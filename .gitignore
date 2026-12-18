@@ -1,0 +1,28 @@
+# Sistem operasi
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor dan IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Rahasia dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# Hasil build dan dependensi lokal
+node_modules/
+dist/
+build/
+coverage/
+
+# Cache dan berkas sementara
+__pycache__/
+*.log
+*.tmp
+*.bak
+*~

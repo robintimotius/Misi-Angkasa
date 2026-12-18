@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Angkasa</title>
+<meta name="description" content="Misi Angkasa: game mini interaktif bertema luar angkasa dengan tangkap bintang, tes astronot, galaksi 3D, dan peluncuran roket.">
+<meta name="theme-color" content="#0c0a16">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://robintimotius.github.io/Misi-Angkasa/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Misi Angkasa">
+<meta property="og:title" content="Misi Angkasa">
+<meta property="og:description" content="Game mini interaktif bertema luar angkasa dengan tangkap bintang, tes astronot, galaksi 3D, dan peluncuran roket.">
+<meta property="og:url" content="https://robintimotius.github.io/Misi-Angkasa/">
+<meta property="og:image" content="https://robintimotius.github.io/Misi-Angkasa/assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Misi Angkasa">
+<meta name="twitter:description" content="4 misi kecil untuk menjelajahi galaksi: tangkap bintang, tes astronot, galaksi 3D, dan luncurkan roket.">
+<meta name="twitter:image" content="https://robintimotius.github.io/Misi-Angkasa/assets/images/og-image.png">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800&family=Oxanium:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@400;500;600&family=Quicksand:wght@500;600;700&family=Fredoka:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--ink:#e8edf7;--soft:#9ba9c2;--pink:#9b8acb;--cyan:#83b9c2;--gold:#c8b994;--deep:#070b14}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(61,75,111,.38) 0,transparent 48%),radial-gradient(ellipse at 88% 92%,rgba(36,91,100,.25) 0,transparent 48%),linear-gradient(145deg,#070b14 0%,#0b1422 52%,#101a28 100%);
+color:var(--ink);font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.planet{position:fixed;border-radius:50%;z-index:0;opacity:.85;animation:drift 14s ease-in-out infinite alternate}
+.p1{width:120px;height:120px;top:6%;right:-30px;background:radial-gradient(circle at 30% 30%,#b7b5c8,#656b86 60%,#282f48)}
+.p1::after{content:"";position:absolute;left:-30px;right:-30px;top:48%;height:14px;border-radius:50%;border:2px solid rgba(196,199,215,.35);transform:rotate(-18deg)}
+.p2{width:84px;height:84px;bottom:7%;left:-22px;background:radial-gradient(circle at 35% 30%,#a5c4c7,#547e8c 60%,#263f59);animation-delay:-6s}
+@keyframes drift{to{transform:translateY(-18px) rotate(6deg)}}
+#app{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px 18px}
+.screen{display:none;flex-direction:column;align-items:center;text-align:center;gap:18px;width:100%;max-width:400px}
+.screen.on{display:flex;animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}}
+h1{font-family:'Orbitron',sans-serif;font-size:2.3rem;line-height:1.1;margin:0;font-weight:700;letter-spacing:.01em;color:#d5c9ad;text-shadow:0 0 28px rgba(151,169,191,.18)}
+p{margin:0;font-size:1.12rem;line-height:1.5;color:var(--ink);max-width:34ch}
+p.sub{color:var(--soft);font-size:1rem}
+.rocket{font-size:4.2rem;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-6deg)}}
+.meme{width:min(74vw,300px);max-height:38vh;object-fit:cover;border-radius:24px;border:1px solid rgba(145,171,184,.38);box-shadow:0 12px 36px rgba(0,0,0,.38);background:#101a28}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;min-height:64px}
+.col{display:flex;flex-direction:column;gap:12px;width:100%}
+button,.btn{font-family:'Exo 2',sans-serif;font-weight:600;font-size:1.05rem;color:#07151b;background:linear-gradient(120deg,#a9c9c7 0%,#aab6ce 52%,#c5b9a3 100%);border:1px solid rgba(220,231,232,.22);border-radius:999px;padding:13px 26px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 7px 24px rgba(67,113,124,.18);transition:transform .15s,font-size .35s,padding .35s}
+button:active,.btn:active{transform:scale(.96)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+button.ghost{color:var(--ink);background:rgba(146,166,185,.07);border:1px solid rgba(151,174,190,.3);box-shadow:none}
+#no{touch-action:none;transition:opacity .25s,transform .25s}
+#no.gone{opacity:0;transform:scale(.2) rotate(40deg);pointer-events:none}
+#btns{flex-wrap:nowrap}
+.hint{min-height:1.4em;font-size:.95rem;color:#9dc3c5}
+.heart{position:fixed;bottom:-30px;z-index:2;font-size:1.6rem;pointer-events:none;animation:up 4s ease-in forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.field{position:relative;width:100%;height:44vh;max-height:340px;border:1px solid rgba(135,164,180,.28);border-radius:20px;background:linear-gradient(145deg,rgba(18,31,46,.78),rgba(12,22,34,.66));overflow:hidden;touch-action:manipulation}
+.star{position:absolute;font-size:2.3rem;line-height:1;padding:6px;background:none;border:0;box-shadow:none;transition:left .9s ease-in-out,top .9s ease-in-out,transform .25s,opacity .25s}
+.star.got{transform:scale(2);opacity:0;pointer-events:none}
+.tag{font-family:'Oxanium',sans-serif;font-size:1.05rem;color:#c9bea6;font-weight:600;letter-spacing:.08em}
+.opts{display:flex;flex-direction:column;gap:10px;width:100%}
+.bar{width:100%;height:16px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#79aeb1,#9a91b9,#c4b69a)}
+#hold{user-select:none;-webkit-user-select:none;touch-action:none;padding:18px 34px;font-size:1.15rem}
+textarea{width:100%;min-height:84px;resize:vertical;font:inherit;font-size:1rem;color:var(--ink);background:rgba(146,166,185,.07);border:1px solid rgba(151,174,190,.3);border-radius:16px;padding:12px 14px}
+textarea::placeholder{color:var(--soft)}
+textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+button:focus-visible,.btn:focus-visible{outline:2px solid #a9c9c7;outline-offset:4px}
+button:hover,.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+button.ghost:hover{background:rgba(146,166,185,.13)}
+.rocket{color:#b5c6c9;text-shadow:0 0 30px rgba(131,185,194,.22)}
+.tag{text-shadow:0 0 18px rgba(201,190,166,.14)}
+.bar{background:rgba(255,255,255,.08)}
+textarea:focus-visible{outline:2px solid #9dc3c5;outline-offset:3px}
+
+
+/* Bintang misi: kontras tinggi agar jelas terlihat di latar gelap */
+.star{
+  color:#ffe7a3 !important;
+  -webkit-text-fill-color:#ffe7a3;
+  text-shadow:0 0 7px rgba(255,220,135,.95),0 0 18px rgba(255,197,95,.72),0 0 30px rgba(255,197,95,.35);
+  font-size:2.65rem;
+  padding:5px;
+  z-index:2;
+  filter:drop-shadow(0 0 5px rgba(255,224,153,.7));
+}
+.star:hover{filter:brightness(1.2) drop-shadow(0 0 9px rgba(255,224,153,.95))}
+.star.got{color:#fff2c9 !important;text-shadow:0 0 20px #ffd982}
+#cnt{color:#f4dca6;text-shadow:0 0 14px rgba(244,220,166,.35)}
+#s2 .tag{font-size:.9rem;color:#d8c7a2;letter-spacing:.16em}
+#s2 h1{color:#e4d6bd;text-shadow:0 0 22px rgba(228,214,189,.2)}
+#s2 p{max-width:36ch}
+#s2 .sub{font-size:.98rem}
+#s2 #yes{background:linear-gradient(120deg,#b9d6d0,#c6c4d9 58%,#e0c9a8)}
+
+
+
+/* ===== EFEK PELUNCURAN ROKET ===== */
+
+.launch-scene {
+  position: relative;
+  width: 100%;
+  height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.launch-glow {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(131,185,194,.22), transparent 70%);
+  opacity: .4;
+  transition: .3s;
+}
+
+.launch-rocket {
+  position: relative;
+  z-index: 2;
+  font-size: 4.5rem;
+  transform: rotate(-45deg);
+  filter: drop-shadow(0 0 12px rgba(160,210,220,.35));
+  transition: filter .3s;
+}
+
+.launch-exhaust {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0;
+  transform: translateY(35px) rotate(180deg);
+}
+
+.launch-smoke {
+  position: absolute;
+  font-size: 2.2rem;
+  opacity: 0;
+  bottom: 10px;
+}
+
+#launch-scene.launching .launch-glow {
+  opacity: 1;
+  transform: scale(1.5);
+}
+
+#launch-scene.launching .launch-rocket {
+  animation: rocketShake .12s infinite alternate;
+  filter: drop-shadow(0 0 20px #b6dce0);
+}
+
+#launch-scene.launching .launch-exhaust {
+  opacity: 1;
+  animation: exhaustPulse .2s infinite alternate;
+}
+
+#launch-scene.launching .launch-smoke {
+  opacity: .55;
+  animation: smokePulse .7s infinite alternate;
+}
+
+@keyframes rocketShake {
+  from { transform: rotate(-47deg) translateX(-2px); }
+  to { transform: rotate(-43deg) translateX(2px); }
+}
+
+@keyframes exhaustPulse {
+  from { transform: translateY(28px) scale(.8) rotate(180deg); }
+  to { transform: translateY(38px) scale(1.2) rotate(180deg); }
+}
+
+@keyframes smokePulse {
+  from { transform: scale(.8); }
+  to { transform: scale(1.2); }
+}
+
+/* Roket melesat ke atas */
+#launch-scene.launched .launch-rocket {
+  animation: rocketLaunch .85s ease-in forwards;
+}
+
+#launch-scene.launched .launch-exhaust {
+  opacity: 1;
+  animation: exhaustLaunch .85s ease-in forwards;
+}
+
+@keyframes rocketLaunch {
+  0% { transform: rotate(-45deg) translateY(0) scale(1); opacity: 1; }
+  100% { transform: rotate(-45deg) translateY(-260px) scale(.45); opacity: 0; }
+}
+
+@keyframes exhaustLaunch {
+  0% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-180px) scale(.2); }
+}
+
+
+/* ===== EFEK LUCU SAAT MENDARAT ===== */
+
+#g5 {
+  position: relative;
+  isolation: isolate;
+}
+
+#g5::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(201,190,166,.13),
+    rgba(131,185,194,.07) 45%,
+    transparent 70%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.landing-spark {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  font-size: 1.3rem;
+  animation: landingPop 2.2s ease-out forwards;
+}
+
+@keyframes landingPop {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(.3) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.2) rotate(40deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100px) scale(.6) rotate(180deg);
+  }
+}
+
+.landing-bounce {
+  animation: landingBounce .65s cubic-bezier(.2,1.5,.4,1);
+}
+
+@keyframes landingBounce {
+  0% { transform: scale(.92); }
+  55% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+
+/* ===== EFEK KHUSUS LAYAR MENDARAT ===== */
+
+#g5 {
+  position: relative;
+  overflow: visible;
+}
+
+#g5 .landing-spark {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  font-size: var(--spark-size, 20px);
+  color: var(--spark-color);
+  left: var(--spark-x);
+  top: var(--spark-y);
+  opacity: 0;
+  animation: landingSpark 2.8s ease-out forwards;
+  animation-delay: var(--spark-delay);
+  text-shadow: 0 0 12px currentColor;
+}
+
+@keyframes landingSpark {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(.2) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.2) rotate(45deg);
+  }
+  75% {
+    opacity: .8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-65px) scale(.6) rotate(150deg);
+  }
+}
+
+/* Kilauan lembut di sekitar gambar */
+#g5 .meme {
+  animation: landingImage .8s cubic-bezier(.2,1.4,.4,1);
+}
+
+@keyframes landingImage {
+  0% {
+    opacity: 0;
+    transform: scale(.75) rotate(-5deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+#g5 h1 {
+  animation: landingTitle .8s ease-out;
+}
+
+@keyframes landingTitle {
+  0% { transform: translateY(-18px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+
+/* ===== MISI 3: GALERI PLANET MISTERIUS ===== */
+#g3{max-width:850px;gap:14px}
+#g3 .planet-intro{max-width:58ch;color:var(--soft);font-size:.98rem}
+.explore-progress{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;color:var(--soft);font-size:.9rem}
+.explore-progress strong{color:#d8c9a9}
+.explore-track{height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;width:100%;margin-top:-7px}
+.explore-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#75b8b3,#9b91bd,#d0bd91);transition:width .4s}
+.planet-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.planet-fact{padding:9px 11px;border-radius:12px;background:rgba(150,175,195,.07);border:1px solid rgba(150,175,195,.12);font-size:.82rem;color:#b9c6d6}
+.planet-fact b{display:block;color:#d9c8a4;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+#to-mission4:disabled{opacity:.38;filter:saturate(.4)}
+
+/* ===== MISI 3 (3D): terbang ke planet ===== */
+#space3d{position:relative;width:100%;height:min(76vh,540px);border:1px solid rgba(139,169,190,.2);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#10203a,#04070f);cursor:grab;user-select:none;-webkit-user-select:none}
+#space3d.drag{cursor:grabbing}
+#c3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.pl-label{position:absolute;left:0;top:0;font:600 .74rem 'Oxanium',sans-serif;color:#dce6f0;background:rgba(7,12,22,.62);border:1px solid rgba(160,190,210,.25);padding:3px 9px;border-radius:99px;pointer-events:none;white-space:nowrap;transition:opacity .35s}
+.pl-label.done{color:#f0e2b8;border-color:rgba(230,205,140,.55)}
+.warp{position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-conic-gradient(at 50% 50%,transparent 0 5deg,rgba(190,225,255,.55) 5.4deg 5.9deg,transparent 6.3deg 11deg);-webkit-mask:radial-gradient(circle,transparent 16%,#000 78%);mask:radial-gradient(circle,transparent 16%,#000 78%)}
+.space-hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:.8rem;color:#9fb3c8;pointer-events:none;transition:opacity .4s}
+.fb3d{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:16px}
+#sfx-toggle{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:20;width:42px;height:42px;min-width:0;min-height:0;padding:0;font-size:1.1rem;line-height:1;display:grid;place-items:center;border-radius:50%;background:rgba(10,18,32,.72);color:#fff;border:1px solid rgba(160,190,210,.3);box-shadow:none}
+/* panel informasi planet (tiap planet beda tema) */
+#pdet{position:absolute;inset:0;overflow:auto;opacity:0;pointer-events:none;transition:opacity .9s;text-align:left;--tx:#e6f3f1;--ac:#7ee0c0;--cd:rgba(255,255,255,.08);--an:bobc 3s ease-in-out infinite}
+#pdet.on{opacity:1;pointer-events:auto}
+.pd-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pd-fx:before{content:"";position:absolute;inset:-60px}
+.pd-in{position:relative;padding:16px 18px 22px;color:var(--tx)}
+.pd-in p{max-width:none;font-size:.93rem;line-height:1.55;color:var(--tx);margin:8px 0}
+.pd-top{display:flex;justify-content:flex-end}
+.pd-top button{font-size:.85rem;padding:8px 16px}
+.pd-head{display:flex;align-items:center;gap:14px;margin:8px 0}
+.pd-art{width:112px;flex:0 0 112px;aspect-ratio:1;border-radius:22px;background:var(--cd);display:grid;place-items:center;overflow:hidden}
+.pd-art svg{width:100%;height:100%;animation:var(--an)}
+.pd-in h2{margin:0 0 4px;font-size:1.3rem;color:var(--ac)}
+.species{font-size:.86rem;opacity:.9}
+.pd-tag{display:inline-block;margin-top:6px;font-size:.72rem;padding:3px 10px;border-radius:99px;background:var(--cd);border:1px solid var(--ac)}
+.pd-in .planet-fact{background:var(--cd);color:var(--tx);border-color:var(--ac)}
+.pd-in .planet-fact b{color:var(--ac)}
+.x{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--cd);border:1px solid var(--ac)}
+.x h3{margin:0 0 8px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+@keyframes bobc{50%{transform:translateY(-6px) rotate(-3deg)}}
+@keyframes hop{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-12px) scaleY(1.06)}60%{transform:translateY(0) scaleY(.92)}}
+@keyframes wob{25%{transform:rotate(-6deg) scale(1.03)}75%{transform:rotate(6deg) scale(.97)}}
+@keyframes blink{50%{opacity:.15;transform:scale(.6)}}
+@keyframes dash{to{stroke-dashoffset:-16}}
+/* 0 Auralis: aurora */
+#pdet[data-t="0"]{background:linear-gradient(160deg,#052b33,#0a1c3c 60%,#10224a);font-family:'Orbitron',sans-serif}
+[data-t="0"] .pd-in p,[data-t="0"] .planet-fact{font-family:'Space Grotesk',sans-serif}
+[data-t="0"] .pd-fx:before{background:repeating-linear-gradient(105deg,transparent 0 46px,rgba(94,255,200,.15) 46px 86px,rgba(120,150,255,.11) 86px 130px);filter:blur(10px);animation:auro 9s ease-in-out infinite alternate}
+@keyframes auro{to{transform:translateX(60px) skewX(-8deg);filter:blur(10px) hue-rotate(70deg)}}
+.dots{display:flex;gap:12px;justify-content:center;margin:8px 0}.dots i{width:16px;height:16px;border-radius:50%;background:#7ee0c0;box-shadow:0 0 14px #7ee0c0;animation:blink 1.6s infinite}
+.dots i:nth-child(2){animation-delay:.2s;background:#8fb4ff}.dots i:nth-child(3){animation-delay:.4s}.dots i:nth-child(4){animation-delay:.6s;background:#8fb4ff}.dots i:nth-child(5){animation-delay:.8s}
+/* 1 Vulkara: bara */
+#pdet[data-t="1"]{--tx:#ffe9d6;--ac:#ff9a4a;--cd:rgba(255,120,40,.1);--an:hop 1.1s ease-in-out infinite;background:linear-gradient(180deg,#2a0b07,#4a1608 70%,#6b2208);font-family:'Oxanium',sans-serif}
+[data-t="1"] h2{text-transform:uppercase;letter-spacing:.06em}
+[data-t="1"] .pd-fx:before{background:radial-gradient(circle,#ffab4a 0 2px,transparent 3px) 0 0/55px 75px,radial-gradient(circle,#ff6a2a 0 1.5px,transparent 2.5px) 27px 37px/55px 75px;animation:ember 3.2s linear infinite}
+@keyframes ember{to{background-position:0 -75px,27px -38px}}
+.meter{height:14px;border-radius:9px;background:rgba(0,0,0,.45);overflow:hidden}.meter b{display:block;height:100%;background:linear-gradient(90deg,#4aa8ff,#ffd24a,#ff4a1a);animation:fillm 2.2s ease-out both}
+@keyframes fillm{from{width:0!important}}
+.mt{display:flex;justify-content:space-between;font-size:.74rem;margin-top:6px}
+/* 2 Nimboria: langit siang (tema terang) */
+#pdet[data-t="2"]{--tx:#12304f;--ac:#1f62b8;--cd:rgba(255,255,255,.55);--an:bobc 4.5s ease-in-out infinite;background:linear-gradient(180deg,#7fa9ea,#bcd6f8 55%,#e8f1fd);font-family:'Exo 2',sans-serif}
+[data-t="2"] .pd-fx:before{background:radial-gradient(ellipse 80px 24px at 20% 30%,#fff,transparent),radial-gradient(ellipse 110px 28px at 72% 58%,#fffe,transparent),radial-gradient(ellipse 70px 20px at 40% 86%,#fffc,transparent);animation:cld 12s ease-in-out infinite alternate}
+@keyframes cld{to{transform:translateX(70px)}}
+.fc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:.78rem}.fc span{background:rgba(255,255,255,.7);border-radius:14px;padding:9px 4px;display:block;color:#12304f}.fc em{display:block;font-size:1.6rem;font-style:normal}
+/* 3 Mycelune: hutan jamur */
+#pdet[data-t="3"]{--tx:#f3e6ff;--ac:#f08ae6;--cd:rgba(200,120,255,.12);--an:wob 2.6s ease-in-out infinite;background:radial-gradient(ellipse at 50% 100%,#4a1a78,#1d0a38 70%);font-family:'Space Grotesk',sans-serif}
+[data-t="3"] .pd-fx:before{background:radial-gradient(circle,#f6a5ff 0 3px,transparent 4px) 0 0/80px 80px,radial-gradient(circle,#9dffcf 0 2px,transparent 3px) 40px 40px/80px 80px;animation:spore 6s ease-in-out infinite alternate}
+@keyframes spore{to{transform:translate(20px,-30px);opacity:.35}}
+.net svg{width:100%;max-height:120px}.net line{stroke:#9dffcf;stroke-width:1.6;stroke-dasharray:4 4;animation:dash 2s linear infinite}.net circle{animation:blink 2.4s infinite}.net circle:nth-of-type(even){animation-delay:.9s}
+/* 4 Solmara: pasir emas & mimpi */
+#pdet[data-t="4"]{--tx:#fff4d6;--ac:#ffd86a;--cd:rgba(255,220,120,.12);--an:bobc 3.6s ease-in-out infinite;background:linear-gradient(160deg,#3a2a0a,#7a5a1c 60%,#a8741a);font-family:Georgia,'Times New Roman',serif}
+[data-t="4"] h2{font-style:italic}
+[data-t="4"] .pd-fx:before{background:radial-gradient(circle,#ffeaa0 0 1.5px,transparent 2.5px) 0 0/38px 38px,conic-gradient(from 0deg at 85% 8%,#ffe08a44,transparent 20deg,#ffe08a2a 40deg,transparent 60deg,#ffe08a44 80deg,transparent 100deg);animation:glitz 2.4s ease-in-out infinite alternate}
+@keyframes glitz{to{opacity:.35}}
+.dream{position:relative;min-height:3.4em}.dream q{position:absolute;inset:0;opacity:0;font-style:italic;font-size:.95rem;animation:dr 9s infinite}.dream q:nth-child(2){animation-delay:3s}.dream q:nth-child(3){animation-delay:6s}
+@keyframes dr{0%,4%{opacity:0;transform:translateY(8px)}10%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
+.dream q{quotes:none}
+.hb ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.hb li{font-size:.9rem;line-height:1.5}
+.hb li b{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
+#wrapup{position:absolute;inset:0;z-index:5;display:flex;padding:14px;overflow:auto;background:rgba(3,6,14,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:pop .5s ease-out}
+#wrapup[hidden]{display:none}
+.wu-card{max-width:520px;margin:auto;text-align:center;padding:20px 18px;border-radius:22px;border:1px solid rgba(230,205,140,.45);background:linear-gradient(145deg,rgba(23,37,54,.96),rgba(12,21,35,.98));box-shadow:0 0 40px rgba(200,185,148,.15)}
+.wu-card h3{margin:4px 0 10px;font:700 1.15rem 'Orbitron',sans-serif;color:#e0d4b9}
+.wu-card p{max-width:none;font-size:.93rem;line-height:1.55;color:#d5deea;margin:8px 0}
+.wu-card .wu-end{color:#f0e2b8;font-weight:600}
+.wu-star{font-size:1.5rem;color:#e5d2a8}
+@media(max-width:560px){.pd-art{width:92px;flex-basis:92px}.planet-facts{grid-template-columns:1fr}}
+
+/* ===== REVISI: LAYAR AWAL (gaya sticker bubble) ===== */
+#s0{max-width:460px;gap:14px}
+.logo{position:relative;display:flex;flex-direction:column;align-items:center;margin:4px 0 6px;padding:0 8px}
+.lg{position:relative;z-index:1;font-family:'Bagel Fat One','Arial Black',Impact,sans-serif;font-weight:400;line-height:.95;letter-spacing:.01em;font-size:clamp(4rem,21vw,5.8rem);
+ text-shadow:-5px -5px 0 #0c0a16,5px -5px 0 #0c0a16,-5px 5px 0 #0c0a16,5px 5px 0 #0c0a16,0 -6px 0 #0c0a16,0 6px 0 #0c0a16,-6px 0 0 #0c0a16,6px 0 0 #0c0a16,2px 9px 0 #0c0a16,0 12px 14px rgba(0,0,0,.5)}
+.l1{color:#c27aa8;transform:rotate(-4deg);animation:bob1 4s ease-in-out infinite}
+.l2{color:#78a2cb;transform:rotate(3deg);margin-top:.1em;animation:bob2 4.6s ease-in-out infinite}
+.lg-star{position:absolute;z-index:0;width:25%;right:3%;top:30%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.45));animation:wing 5s ease-in-out infinite}
+@keyframes bob1{50%{transform:rotate(-4deg) translateY(-6px)}}
+@keyframes bob2{50%{transform:rotate(3deg) translateY(-5px)}}
+@keyframes wing{50%{transform:rotate(14deg) scale(1.06)}}
+.sp{position:fixed;z-index:0;color:#e9dfc2;pointer-events:none;animation:blink 2.6s ease-in-out infinite;text-shadow:0 0 10px rgba(233,223,194,.6)}
+.launch-wrap{display:inline-block;margin-top:10px;padding:6px 6px 13px;border-radius:24px;background:#f3ecdb;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#start{display:block;min-width:240px;padding:16px 30px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:.01em;color:#1a1530;background:#c27aa8;border:3px solid #1a1530;border-radius:18px;box-shadow:0 7px 0 #8a4d75;transform:translateY(0);transition:transform .12s,box-shadow .12s;filter:none}
+#start:hover{filter:none;transform:translateY(-2px);box-shadow:0 9px 0 #8a4d75}
+#start:active{transform:translateY(6px);box-shadow:0 1px 0 #8a4d75}
+/* ===== REVISI: PANEL PLANET (font tiap tema, mudah dibaca) ===== */
+#pdet{--fh:'Outfit',sans-serif;--fb:'Outfit',sans-serif}
+#pdet[data-t="1"]{--fh:'Oxanium',sans-serif;--fb:'Barlow Semi Condensed',sans-serif}
+#pdet[data-t="2"]{--fh:'Quicksand',sans-serif;--fb:'Quicksand',sans-serif}
+#pdet[data-t="3"]{--fh:'Fredoka',sans-serif;--fb:'Fredoka',sans-serif}
+#pdet[data-t="4"]{--fh:'Lora',Georgia,serif;--fb:'Lora',Georgia,serif}
+#pdet .pd-in p,#pdet .x,#pdet .hb li,#pdet .species,#pdet .fc,#pdet .mt,#pdet .dream q{font-family:var(--fb)}
+#pdet h2,#pdet .x h3,#pdet .hb li b,#pdet .pd-tag{font-family:var(--fh)}
+#pdet .pd-in p,#pdet .hb li,#pdet .dream q{font-size:1rem;line-height:1.6}
+#pdet .pd-tag{font-size:.78rem}
+#pdet[data-t="2"] .pd-in p,#pdet[data-t="2"] .hb li{font-weight:600}
+.dream{min-height:4.4em}
+/* ===== REVISI: tombol "Belum dulu" yang kabur ===== */
+#no{transition:left .38s cubic-bezier(.3,1.5,.5,1),top .38s cubic-bezier(.3,1.5,.5,1),background .2s}
+#btns{position:relative;padding-bottom:68px}
+#no.dodging{position:absolute;z-index:30;margin:0}
+/* ===== REVISI: efek bagian akhir ===== */
+.fx,.fx-d{position:fixed;z-index:40;pointer-events:none;line-height:1;text-shadow:0 0 10px currentColor}
+.fx{animation:fxFly 1.5s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes fxFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(90deg)}}
+.fx-d{opacity:0;animation:fxDrift linear forwards}
+@keyframes fxDrift{0%{opacity:0;transform:translate(0,0)}12%{opacity:.85}85%{opacity:.6}100%{opacity:0;transform:translate(var(--sw),var(--y)) rotate(120deg)}}
+.ring{position:fixed;z-index:3;width:60px;height:60px;margin:-30px 0 0 -30px;border:2px solid rgba(233,217,176,.55);border-radius:50%;pointer-events:none;animation:ring 2.6s ease-out forwards}
+@keyframes ring{0%{opacity:.8;transform:scale(.4)}100%{opacity:0;transform:scale(7)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+#s2.on>*,#s3.on>*,#s4y.on>*,#s4n.on>*{animation:fadeUp .65s cubic-bezier(.2,.9,.3,1) backwards}
+#s2.on>:nth-child(2),#s3.on>:nth-child(2),#s4y.on>:nth-child(2),#s4n.on>:nth-child(2){animation-delay:0.20s}
+#s2.on>:nth-child(3),#s3.on>:nth-child(3),#s4y.on>:nth-child(3),#s4n.on>:nth-child(3){animation-delay:0.30s}
+#s2.on>:nth-child(4),#s3.on>:nth-child(4),#s4y.on>:nth-child(4),#s4n.on>:nth-child(4){animation-delay:0.40s}
+#s2.on>:nth-child(5),#s3.on>:nth-child(5),#s4y.on>:nth-child(5),#s4n.on>:nth-child(5){animation-delay:0.50s}
+#s2.on>:nth-child(6),#s3.on>:nth-child(6),#s4y.on>:nth-child(6),#s4n.on>:nth-child(6){animation-delay:0.60s}
+#s2.on>:nth-child(7),#s3.on>:nth-child(7),#s4y.on>:nth-child(7),#s4n.on>:nth-child(7){animation-delay:0.70s}
+#s2.on>:nth-child(8),#s3.on>:nth-child(8),#s4y.on>:nth-child(8),#s4n.on>:nth-child(8){animation-delay:0.80s}
+#s4n.on>.meme{animation:fadeUp .65s backwards,sway 6s ease-in-out .7s infinite}
+@keyframes sway{50%{transform:translateY(4px) rotate(-1.2deg)}}
+@keyframes beat{0%,100%{box-shadow:0 0 0 0 rgba(185,214,208,.45)}60%{box-shadow:0 0 0 14px rgba(185,214,208,0)}}
+#yes,#ok{animation:beat 1.9s ease-in-out infinite}
+body.sad::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(8,14,34,.6));animation:fadeUp 2s ease both}
+body.sad #sky{filter:saturate(.5) brightness(.8)}
+@media(prefers-reduced-motion:reduce){.fx,.fx-d,.ring,.sp{display:none}}
+
+/* ===== REVISI 2: latar seragam + kursor kuning ===== */
+:root{--cur:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%279%27%20fill%3D%27%2523ffd84a%27%20opacity%3D%27.22%27%2F%3E%3Cpath%20d%3D%27M16%202C17.6%2011%2021%2014.4%2030%2016C21%2017.6%2017.6%2021%2016%2030C14.4%2021%2011%2017.6%202%2016C11%2014.4%2014.4%2011%2016%202Z%27%20fill%3D%27%2523ffd84a%27%20stroke%3D%27%2523fff3b0%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%273.4%27%20fill%3D%27%2523fffbe0%27%2F%3E%3C%2Fsvg%3E") 16 16,auto;--curp:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2738%27%20height%3D%2738%27%20viewBox%3D%270%200%2032%2032%27%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%279%27%20fill%3D%27%2523ffd84a%27%20opacity%3D%27.22%27%2F%3E%3Cpath%20d%3D%27M16%202C17.6%2011%2021%2014.4%2030%2016C21%2017.6%2017.6%2021%2016%2030C14.4%2021%2011%2017.6%202%2016C11%2014.4%2014.4%2011%2016%202Z%27%20fill%3D%27%2523ffd84a%27%20stroke%3D%27%2523fff3b0%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%273.4%27%20fill%3D%27%2523fffbe0%27%2F%3E%3C%2Fsvg%3E") 19 19,pointer}
+body{background:radial-gradient(ellipse at 50% 30%,#1a1536 0,#0e0b1f 60%,#0a0816 100%)}
+*{cursor:var(--cur)!important}
+button,.btn,a,label,.star,#hold{cursor:var(--curp)!important}
+/* ===== REVISI 2: tampilan dreamy setelah Misi 4 ===== */
+#dream{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 20% 15%,rgba(255,150,210,.28),transparent 55%),radial-gradient(ellipse at 85% 80%,rgba(120,190,255,.25),transparent 55%),linear-gradient(165deg,#241552 0%,#3a1c63 42%,#52286f 70%,#26306e 100%)}
+body.dream #dream{opacity:1}
+.planet{transition:opacity 1.2s}body.dream .planet{opacity:0}
+.orb{position:absolute;border-radius:50%;filter:blur(55px);opacity:.55;animation:orb 16s ease-in-out infinite alternate}
+.o1{width:300px;height:300px;left:-80px;top:8%;background:#ff8fcf}.o2{width:340px;height:340px;right:-110px;top:38%;background:#8d7bff;animation-delay:-5s}
+.o3{width:280px;height:280px;left:20%;bottom:-100px;background:#6fd3ff;animation-delay:-9s}.o4{width:220px;height:220px;right:10%;top:-60px;background:#ffc7a1;animation-delay:-3s}
+@keyframes orb{to{transform:translate(50px,-40px) scale(1.18)}}
+.bk{position:absolute;border-radius:50%;bottom:-100px;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,210,240,.18) 60%,transparent 70%);animation:bk linear infinite}
+@keyframes bk{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-115vh) translateX(var(--bx));opacity:0}}
+body.sad #dream{filter:hue-rotate(160deg) saturate(.55) brightness(.75)}
+body.joy #dream{filter:saturate(1.25) brightness(1.15)}
+.flash{position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(circle,#fff,#ffd6f0 45%,transparent 75%);animation:flash 1.5s ease-out forwards}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+body.dream .screen{position:relative;isolation:isolate;padding:28px 22px}
+body.dream .screen::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 24px 70px rgba(15,6,45,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+body.dream h1,body.dream #s2 h1{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:2.7rem;line-height:1.05;background:linear-gradient(90deg,#ffdff0,#e0d4ff 50%,#c6ecff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 16px rgba(255,190,235,.4))}
+body.dream #s2 h1{font-size:2.2rem!important}
+body.dream p{color:#f4edff;font-family:'Quicksand','Space Grotesk',sans-serif;font-weight:500}
+body.dream p.sub,body.dream .sub{color:#d3c7f0}
+body.dream .tag,body.dream #s2 .tag{color:#ffe3a8;text-shadow:0 0 14px rgba(255,214,150,.4)}
+body.dream .hint{color:#ffd9ef}
+body.dream .meme{border:2px solid rgba(255,255,255,.38);box-shadow:0 0 44px rgba(255,170,230,.38),0 14px 40px rgba(0,0,0,.4)}
+body.dream button:not(.ghost),body.dream .btn,body.dream #s2 #yes{background:linear-gradient(120deg,#ffd6ea,#dccfff 55%,#c2e8ff);color:#2a1648;border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 26px rgba(255,170,225,.3);font-family:'Quicksand',sans-serif;font-weight:700}
+body.dream button.ghost{background:rgba(255,255,255,.1);color:#f6efff;border:1px solid rgba(255,255,255,.32);box-shadow:none;font-family:'Quicksand',sans-serif}
+body.dream button:disabled{opacity:.45}
+body.dream textarea{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+@keyframes beatd{0%,100%{box-shadow:0 8px 26px rgba(255,170,225,.3),0 0 0 0 rgba(255,200,235,.5)}60%{box-shadow:0 8px 26px rgba(255,170,225,.3),0 0 0 15px rgba(255,200,235,0)}}
+body.dream #yes{animation-name:beatd}
+#s3.on>#ok{animation:fadeUp .65s cubic-bezier(.2,.9,.3,1) .4s backwards,beatd 1.9s ease-in-out 1s infinite}
+#g5.on>p,#g5.on>button{animation:fadeUp .7s cubic-bezier(.2,.9,.3,1) .5s backwards}
+#consl{position:fixed;left:50%;top:50%;width:min(92vw,460px);transform:translate(-50%,-50%);z-index:0;pointer-events:none;opacity:.75}
+#consl path{fill:none;stroke:rgba(255,225,245,.6);stroke-width:.9;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.5s ease forwards .6s}
+#consl circle{fill:#fff3c4;opacity:.35;animation:tw 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px #ffe9a8)}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes tw{50%{opacity:1}}
+#moon{position:fixed;top:11%;right:13%;z-index:0;width:46px;height:46px;border-radius:50%;box-shadow:-13px 6px 0 0 #f3e8c9;filter:drop-shadow(0 0 14px rgba(243,232,201,.55));pointer-events:none;animation:fadeUp 2s ease both}
+@media(prefers-reduced-motion:reduce){.orb,.bk,#consl,#moon{display:none}}
+
+/* ===== REVISI 4: roket SVG ===== */
+.launch-scene{height:210px}
+.launch-rocket{width:64px;height:110px;font-size:0;transform:none;filter:drop-shadow(0 0 14px rgba(160,210,255,.35))}
+.launch-exhaust{width:30px;height:54px;left:50%;top:calc(50% + 50px);margin-left:-15px;font-size:0;transform:none;transform-origin:50% 0}
+.launch-smoke{width:130px;height:44px;left:50%;margin-left:-65px;bottom:4px;font-size:0;background:radial-gradient(ellipse at 28% 60%,rgba(220,230,255,.55),transparent 62%),radial-gradient(ellipse at 72% 60%,rgba(255,225,240,.45),transparent 62%),radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.4),transparent 60%);filter:blur(7px)}
+@keyframes rocketShake{from{transform:translateX(-2px) rotate(-1.2deg)}to{transform:translateX(2px) rotate(1.2deg)}}
+@keyframes rocketLaunch{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-300px) scale(.5);opacity:0}}
+@keyframes exhaustPulse{from{transform:scale(.8,.85)}to{transform:scale(1.1,1.3)}}
+@keyframes exhaustLaunch{0%{opacity:1;transform:scale(1,1.6)}100%{opacity:0;transform:translateY(-300px) scale(.3,1.8)}}
+/* ===== REVISI 4: foto melayang di bagian akhir ===== */
+.floaters{display:flex;justify-content:center;align-items:center;gap:16px;width:100%;height:84px;pointer-events:none}
+.fi{width:64px;height:64px;object-fit:cover;border-radius:20px;box-shadow:0 0 22px rgba(255,190,235,.35),0 8px 20px rgba(0,0,0,.35);animation:flA 5.5s ease-in-out infinite}
+.fi.fb{animation-name:flB;animation-duration:6.5s;animation-delay:-2s}.fi.fc{animation-name:flC;animation-duration:6s;animation-delay:-4s}
+.floaters.soft .fi{box-shadow:0 0 20px rgba(140,170,230,.3),0 8px 20px rgba(0,0,0,.35);animation-name:flS;animation-duration:8s}.floaters.soft .fi.fb{animation-delay:-3s}
+@keyframes flA{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(7px,-12px) rotate(3deg)}}
+@keyframes flB{0%,100%{transform:translate(0,-6px) rotate(3deg)}50%{transform:translate(-9px,6px) rotate(-3deg)}}
+@keyframes flC{0%,100%{transform:translate(0,4px) rotate(-2deg)}50%{transform:translate(8px,-10px) rotate(4deg)}}
+@keyframes flS{0%,100%{transform:translate(-8px,0) rotate(-2deg)}50%{transform:translate(8px,-8px) rotate(2deg)}}
+@media(min-width:780px){
+ .floaters{position:fixed;inset:0;width:auto;height:auto;z-index:2}
+ .fi{position:absolute;width:92px;height:92px;border-radius:26px}
+ .fi.fa{left:calc(50% - 360px);top:20%}.fi.fb{right:calc(50% - 360px);top:34%}.fi.fc{left:calc(50% - 330px);bottom:16%}
+ .floaters.soft .fi.fa{left:calc(50% - 350px);top:30%}.floaters.soft .fi.fb{right:calc(50% - 350px);top:46%}
+}
+@media(prefers-reduced-motion:reduce){.fi{animation:none!important}}
+
+/* ===== REVISI 6: tombol sejajar, properti angkasa & dreamy ===== */
+#s2 #btns{align-items:stretch}#s2 #yes{flex:1 1 0;min-width:0}#s2 #no{flex:0 0 auto}#btns{padding-bottom:60px}
+#props{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;transition:opacity 1.2s}body.dream #props{opacity:0}
+.sat-w{position:absolute;top:5vh;left:0;width:78px;opacity:.9;animation:satDrift 85s linear -16s infinite}
+.sat{display:block;width:100%;filter:drop-shadow(0 0 8px rgba(150,190,255,.3));animation:satBob 7s ease-in-out infinite alternate}
+.sat-led{animation:blink 1.6s ease-in-out infinite}
+@keyframes satDrift{from{transform:translate(-120px,0)}50%{transform:translate(50vw,26px)}to{transform:translate(calc(100vw + 40px),4px)}}
+@keyframes satBob{from{transform:rotate(-7deg) translateY(-4px)}to{transform:rotate(6deg) translateY(5px)}}
+.comet{position:absolute;right:6vw;top:14vh;width:130px;height:3px;opacity:0;transform-origin:left center;animation:cometGo 26s ease-in infinite;animation-delay:2s}
+.comet i{position:absolute;inset:0;border-radius:3px;background:linear-gradient(270deg,rgba(190,220,255,0),rgba(190,220,255,.5) 55%,#fff)}
+.comet i::before{content:"";position:absolute;left:-3px;top:-2px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(190,220,255,.75)}
+@keyframes cometGo{0%{opacity:0;transform:rotate(-28deg) translateX(0)}3%{opacity:1}16%{opacity:1}22%,100%{opacity:0;transform:rotate(-28deg) translateX(-430px)}}
+.ast-w{position:absolute;bottom:5vh;right:0;width:100px;height:56px;opacity:.85;animation:astDrift 120s linear -40s infinite}
+.rk{position:absolute;display:block;animation:rkSpin linear infinite}
+@keyframes astDrift{from{transform:translate(130px,0)}to{transform:translate(calc(-100vw - 60px),-26px)}}
+@keyframes rkSpin{to{transform:rotate(360deg)}}
+.dplanet{position:absolute;left:-46px;top:14vh;width:150px;height:150px;filter:drop-shadow(0 0 22px rgba(255,190,235,.4));animation:dFloat 14s ease-in-out infinite alternate}
+@keyframes dFloat{from{transform:translateY(-14px) rotate(-4deg)}to{transform:translateY(16px) rotate(5deg)}}
+.dcloud{position:absolute;width:240px;height:70px;filter:blur(14px);opacity:.5;background:radial-gradient(ellipse at 30% 60%,#ffe0f2,transparent 60%),radial-gradient(ellipse at 65% 50%,#e0d6ff,transparent 62%),radial-gradient(ellipse at 85% 65%,#cfeaff,transparent 55%)}
+.dcloud.c1{bottom:6vh;left:0;animation:cloudA 70s linear infinite}.dcloud.c2{top:34vh;right:0;opacity:.35;animation:cloudB 95s linear infinite}
+@keyframes cloudA{from{transform:translateX(-260px)}to{transform:translateX(100vw)}}
+@keyframes cloudB{from{transform:translateX(260px)}to{transform:translateX(calc(-100vw - 20px))}}
+@media(min-width:780px){.dplanet{left:calc(50% - 480px);top:18vh;width:190px;height:190px}}
+@media(prefers-reduced-motion:reduce){.sat-w,.comet,.ast-w,.dplanet,.dcloud{display:none}}
+
+/* ===== REVISI 7: planet kiri-kanan yang lebih estetik + galaksi Misi 3 menyatu dengan web ===== */
+.p1,.p2{background:none;border-radius:0}.p1::after{display:none}
+.p1{width:210px;height:162px;top:5%;right:-62px;filter:drop-shadow(0 0 22px rgba(190,170,230,.22))}
+.p2{width:140px;height:140px;bottom:6%;left:-34px;filter:drop-shadow(0 0 18px rgba(120,210,230,.22))}
+.planet svg{display:block;width:100%;height:100%;overflow:visible}
+.p2o{transform-origin:70px 70px;animation:p2orb 30s linear infinite}
+@keyframes p2orb{to{transform:rotate(360deg)}}
+body{overflow-x:clip}
+#space3d{width:100vw;align-self:center;border:0;border-radius:0;background:transparent}
+#c3d{-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+#pdet,#wrapup{left:calc(50% - min(50%,430px));right:calc(50% - min(50%,430px));border-radius:24px}
+@media(min-width:780px){.p1{right:3vw}.p2{left:3vw}}
+@media(prefers-reduced-motion:reduce){.p2o{animation:none}}
+
+/* ===== REVISI 8: Misi 1 tanpa bingkai + properti dreamy ===== */
+.field{border:0;border-radius:0;background:none;overflow:visible}
+body.dream .screen::after{z-index:-2}
+.dprops{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.dp{position:absolute;display:block}.dp svg{display:block;width:100%;height:auto;overflow:visible}
+body.sad .pj,body:not(.sad) .pn{display:none}
+.pj1{width:62px;top:-28px;right:9%;filter:drop-shadow(0 0 12px rgba(255,190,240,.5));animation:pBob 7s ease-in-out infinite alternate}
+.pj2{width:30px;left:-14px;top:36%;filter:drop-shadow(0 0 8px rgba(255,236,170,.7));animation:pTw 3.2s ease-in-out infinite}
+.pj2 svg+svg{position:absolute;left:-8px;top:34px;width:15px}.pj2 svg+svg+svg{left:20px;top:-22px;width:11px}
+.pj3{width:70px;bottom:-22px;left:-26px;filter:drop-shadow(0 0 12px rgba(255,200,240,.45));animation:pDrift 9s ease-in-out infinite alternate}
+.pn1{width:26px;top:-34px;left:16%;transform-origin:50% 0;animation:pSwing 5.5s ease-in-out infinite alternate}
+.pn2{width:70px;top:-32px;right:20%;animation:pBob 8s ease-in-out infinite alternate}
+.pn3{width:20px;bottom:-12px;right:14%;filter:drop-shadow(0 0 10px rgba(255,220,150,.8));animation:pTw 4.5s ease-in-out infinite}
+.rd{animation:rDrop 2.2s ease-in infinite}
+@keyframes pBob{from{transform:translateY(-6px) rotate(-5deg)}to{transform:translateY(7px) rotate(4deg)}}
+@keyframes pTw{0%,100%{opacity:.5;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(18deg)}}
+@keyframes pDrift{from{transform:translateX(-5px)}to{transform:translateX(9px) translateY(-4px)}}
+@keyframes pSwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes rDrop{0%{transform:translateY(0);opacity:0}25%{opacity:.9}100%{transform:translateY(15px);opacity:0}}
+#dshoot{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s}body.dream #dshoot{opacity:1}
+body.sad .sj,body:not(.sad) .sn{display:none}
+.ss{position:absolute;left:var(--x);top:var(--y);width:140px;height:2px;border-radius:2px;opacity:0;animation:ssL var(--d) linear var(--l) infinite;transform-origin:left center}
+.ss::before{content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,#fff,var(--c) 38%,transparent);filter:drop-shadow(0 0 5px var(--c))}
+.ss.r{animation-name:ssR}.ss.r::before{background:linear-gradient(270deg,#fff,var(--c) 38%,transparent)}
+.ss.r{transform-origin:right center}
+@keyframes ssL{0%{opacity:0;transform:rotate(-35deg) translateX(0)}2%{opacity:1}9%{opacity:.9}13%,100%{opacity:0;transform:rotate(-35deg) translateX(-440px)}}
+@keyframes ssR{0%{opacity:0;transform:rotate(35deg) translateX(0)}2%{opacity:1}9%{opacity:.9}13%,100%{opacity:0;transform:rotate(35deg) translateX(440px)}}
+@media(prefers-reduced-motion:reduce){.dprops,#dshoot{display:none}}
+
+/* ===== REVISI 9: huruf j tidak terpotong, Misi 3 muat satu layar ===== */
+body.dream h1,body.dream #s2 h1{padding:.06em .14em .2em;margin:-.06em -.14em -.2em}
+#space3d{height:max(200px,calc(100vh - 475px));height:max(200px,calc(100svh - 475px))}
+@media(min-width:780px){#space3d{height:max(260px,calc(100vh - 390px));height:max(260px,calc(100svh - 390px))}}
+#g3.reading #space3d{height:min(76vh,540px)}
+
+/* ===== REVISI 10: hasil tes Misi 2 + transisi Misi 4 ke Mendarat ===== */
+#g2 .res{--rgb:126,224,192;--n1:#e4fff6;--n2:#8ee6cf;--n3:#b9d9ff;position:relative;isolation:isolate;overflow:hidden;width:100%;display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 16px 18px;border-radius:26px;text-align:center;
+ border:1px solid rgba(var(--rgb),.42);
+ background:radial-gradient(ellipse at 50% 0,rgba(var(--rgb),.22),transparent 62%),linear-gradient(165deg,rgba(24,36,60,.78),rgba(10,16,32,.86));
+ box-shadow:0 20px 56px rgba(0,0,0,.45),0 0 44px rgba(var(--rgb),.14),inset 0 1px 0 rgba(255,255,255,.14)}
+#g2 .res.m{--rgb:183,166,236}
+#g2 .res.k{--rgb:255,184,120}
+#g2 .res::after{content:"";position:absolute;top:0;bottom:0;left:0;width:46%;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.11),transparent);transform:translateX(-130%) skewX(-18deg);animation:resShine 7s ease-in-out 1.4s infinite}
+@keyframes resShine{0%{transform:translateX(-130%) skewX(-18deg)}38%,100%{transform:translateX(330%) skewX(-18deg)}}
+#g2 .res>*{animation:fadeUp .6s cubic-bezier(.2,.9,.3,1) backwards}
+#g2 .res>:nth-child(2){animation:resPop .85s cubic-bezier(.2,1.3,.4,1) .15s backwards}
+#g2 .res>:nth-child(3){animation-delay:.3s}#g2 .res>:nth-child(4){animation-delay:.38s}#g2 .res>:nth-child(5){animation-delay:.46s}
+#g2 .res>:nth-child(6){animation-delay:.54s}#g2 .res>:nth-child(7){animation-delay:.62s}#g2 .res>:nth-child(8){animation-delay:.7s}#g2 .res>:nth-child(9){animation-delay:.78s}#g2 .res>:nth-child(10){animation-delay:.86s}
+@keyframes resPop{0%{opacity:0;transform:scale(.4) rotate(-10deg)}60%{opacity:1;transform:scale(1.08) rotate(3deg)}100%{transform:none}}
+.res-tag{font:600 .78rem 'Oxanium',sans-serif;letter-spacing:.2em;color:#d8c7a2;text-shadow:0 0 14px rgba(216,199,162,.3)}
+.res-art{position:relative;width:200px;height:168px;flex:0 0 auto}
+.res-art::before{content:"";position:absolute;left:50%;top:52%;width:152px;height:152px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(var(--rgb),.36),rgba(var(--rgb),.09) 55%,transparent 70%);animation:resPulse 4s ease-in-out infinite}
+@keyframes resPulse{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.75}}
+.res-orb{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.res-mas{position:absolute;left:50%;top:50%;width:142px;height:142px;margin:-73px 0 0 -71px;animation:resFloat 4.2s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+@keyframes resFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+.mx-tw,.mx-note,.mx-cloth,.mx-donut{transform-box:fill-box;transform-origin:center}
+.mx-tw{animation:blink 2.4s ease-in-out infinite}.mx-tw.b{animation-delay:-.8s}.mx-tw.c{animation-delay:-1.6s}
+.mx-cloth{transform-origin:0 50%;animation:mxWave 1.6s ease-in-out infinite alternate}
+@keyframes mxWave{from{transform:skewY(-5deg) scaleX(1)}to{transform:skewY(5deg) scaleX(.9)}}
+.mx-note{animation:mxNote 3.6s ease-in-out infinite}.mx-note.b{animation-delay:-1.8s}
+@keyframes mxNote{0%,100%{transform:translateY(2px) rotate(-4deg);opacity:.7}50%{transform:translateY(-5px) rotate(4deg);opacity:1}}
+.mx-donut{animation:mxDonut 5s ease-in-out infinite alternate}
+@keyframes mxDonut{from{transform:translateY(-2px) rotate(-12deg)}to{transform:translateY(3px) rotate(12deg)}}
+.res-name{margin:0;padding:.08em .1em .16em;font:700 1.38rem/1.15 'Orbitron',sans-serif;letter-spacing:.01em;background:linear-gradient(90deg,var(--n1),var(--n2) 55%,var(--n3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(var(--rgb),.35))}
+.res-role{font:600 .84rem 'Oxanium',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d8c7a2;margin-top:-4px}
+.res-desc{margin:0;font-size:.95rem;line-height:1.5;color:#d9e2ef;max-width:34ch}
+.res-stats{width:100%;display:grid;gap:7px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px dashed rgba(var(--rgb),.32)}
+.res-st{display:grid;grid-template-columns:108px 1fr 36px;align-items:center;gap:8px;font-size:.76rem;color:#c3cfe0;text-align:left}
+.res-st i{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.res-st i b{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,rgba(var(--rgb),.5),rgb(var(--rgb)));box-shadow:0 0 10px rgba(var(--rgb),.5);animation:resGrow 1.1s cubic-bezier(.2,.8,.2,1) var(--d) backwards}
+.res-st em{font:600 .78rem 'Oxanium',sans-serif;font-style:normal;text-align:right;color:rgb(var(--rgb))}
+@keyframes resGrow{from{width:0}}
+.res-trail{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:.78rem;color:var(--soft)}
+.res-trail .c{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:var(--ink)}
+.res-trail .c b{font:600 .72rem 'Oxanium',sans-serif;color:var(--soft)}
+.res-trail .c.on{background:rgba(var(--rgb),.2);border-color:rgba(var(--rgb),.65)}
+.res-sum{margin:0;font-size:.84rem;line-height:1.45;color:#b9c6d8;max-width:36ch}
+.res-note{margin:0;font-size:.78rem;line-height:1.4;font-style:italic;color:var(--soft);max-width:36ch}
+.res-go{margin-top:4px}
+@media(prefers-reduced-motion:reduce){.res-orb circle{display:none}}
+
+/* transisi roket meluncur -> mendarat: lompatan hiperspace lalu menembus ke dunia dreamy */
+#wf{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+#wf canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}
+#wf.go canvas{opacity:1}
+.wf-portal{position:absolute;border-radius:50%;transform:scale(0);will-change:transform;
+ background:radial-gradient(circle at 50% 50%,rgba(255,244,252,.5) 0,rgba(255,205,236,.3) 14%,transparent 36%),radial-gradient(ellipse at 20% 15%,rgba(255,150,210,.34),transparent 55%),radial-gradient(ellipse at 85% 80%,rgba(120,190,255,.3),transparent 55%),linear-gradient(165deg,#2a1a5e 0%,#3f2070 42%,#5a2c7a 70%,#2b3578 100%);
+ box-shadow:0 0 0 3px rgba(255,226,246,.85),0 0 46px 14px rgba(255,170,225,.55),inset 0 0 60px rgba(255,200,240,.4)}
+#wf.bloom .wf-portal{animation:wfBloom .85s cubic-bezier(.55,.05,.25,1) forwards}
+@keyframes wfBloom{to{transform:scale(1)}}
+#wf.out{animation:wfOut .95s ease-in forwards}
+@keyframes wfOut{0%,20%{opacity:1}100%{opacity:0}}
+#g4.wf-out{animation:wfSuck 1s cubic-bezier(.6,0,.9,.4) forwards}
+@keyframes wfSuck{to{opacity:0;transform:scale(1.16);filter:blur(3px)}}
+body.warping #dream{transition-duration:.5s}
+
+/* ===== REVISI 11: tombol kembali Misi 3 + tampilan HP lebih tenang ===== */
+#pdet .pd-top{position:sticky;top:0;z-index:6;display:flex;justify-content:flex-start;padding:10px 0 12px}
+#pdet .pd-back{display:inline-flex;align-items:center;gap:9px;min-height:0;padding:8px 18px 8px 9px;font:600 .92rem var(--fb,'Exo 2',sans-serif);letter-spacing:.01em;color:var(--tx);background:rgba(8,12,24,.52);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--ac);border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.06);transition:transform .15s,background .2s}
+#pdet .pd-back svg{width:26px;height:26px;flex:none;padding:5px;box-sizing:border-box;border-radius:50%;background:var(--ac);color:#10162a}
+#pdet .pd-back:hover{filter:none;background:rgba(8,12,24,.7);transform:translateX(-2px)}
+#pdet .pd-back:active{transform:scale(.96)}
+#pdet[data-t="2"] .pd-back{background:rgba(255,255,255,.78);box-shadow:0 6px 18px rgba(31,98,184,.22)}
+#pdet[data-t="2"] .pd-back svg{color:#fff}
+#pdet .pd-bottom{display:flex;justify-content:center;margin-top:22px}
+#pdet .pd-bottom .pd-back{padding:10px 24px 10px 11px;font-size:1rem}
+@media(max-width:779px){
+  body[data-scr="g3"] .planet,body[data-scr="g3"] #props,body[data-scr="g4"] .planet,body[data-scr="g4"] #props{display:none}
+  body:not(.home):not(.dream) #app{padding:14px 14px}
+  body:not(.home):not(.dream) .screen{gap:12px}
+  #g1 h1,#g2 h1,#g4 h1{font-size:1.8rem}
+  #g3{gap:10px}
+  #g3 h1{font-size:1.55rem}
+  #g3 .planet-intro{display:none}
+  #g3 .tag{font-size:.82rem}
+  #g3 #explore-hint{font-size:.88rem}
+  #space3d{height:max(300px,calc(100vh - 350px));height:max(300px,calc(100svh - 350px))}
+  .pl-label{font-size:.62rem;padding:2px 7px}
+  .space-hint{font-size:.72rem;bottom:6px}
+}
+
+/* ===== REVISI 12: Misi 1 & 2 di HP tidak kosong: planet + satelit bergerak di atas dan bawah ===== */
+@media(max-width:779px){
+  body[data-scr="g1"] .p1,body[data-scr="g2"] .p1{width:150px;height:116px;top:4%;right:-40px;opacity:.9;animation:mFloatA 9s ease-in-out infinite alternate}
+  body[data-scr="g1"] .p2,body[data-scr="g2"] .p2{width:112px;height:112px;bottom:4%;left:-26px;opacity:.9;animation:mFloatB 11s ease-in-out infinite alternate}
+  body[data-scr="g1"] .sat-w,body[data-scr="g2"] .sat-w{top:10vh;width:62px;animation-duration:38s}
+  body[data-scr="g1"] .ast-w,body[data-scr="g2"] .ast-w{bottom:18vh;width:84px;animation-duration:55s}
+  body[data-scr="g1"] .comet,body[data-scr="g2"] .comet{top:16vh}
+}
+@keyframes mFloatA{from{transform:translate(0,-8px) rotate(-3deg)}to{transform:translate(-26px,14px) rotate(3deg)}}
+@keyframes mFloatB{from{transform:translate(0,6px) rotate(2deg)}to{transform:translate(22px,-16px) rotate(-3deg)}}
+/* ===== REVISI 13: pertanyaan terakhir ditekankan + dua opsi (kolom ketik muncul setelah "Maaf, belum bisa") ===== */
+#s3 .ask{font-size:1.45rem;font-weight:700;line-height:1.3;max-width:22ch;color:#fff;text-shadow:0 0 20px rgba(255,200,235,.55)}
+#s3 .ask b{color:#ffe3a8;font-weight:700}
+#s3 [hidden]{display:none!important}
+#s3.on>.rv{animation:fadeUp .5s cubic-bezier(.2,.9,.3,1) backwards}
+/* ===== REVISI 14: tulisan sorot di Misi Rahasia ===== */
+#s2 .hl{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.4em;line-height:1;color:#ffe3a8;text-shadow:0 0 16px rgba(255,214,150,.5);padding:0 .12em;background:linear-gradient(90deg,transparent,rgba(255,214,150,.9),transparent) 0 94%/100% 2px no-repeat}
+</style>
+</head>
+<body class="home">
+<div id="dream" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i><svg class="dplanet" viewBox="0 0 200 200"><defs><radialGradient id="dpg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffe3f1"/><stop offset=".5" stop-color="#d9b8ff"/><stop offset="1" stop-color="#7f94f0"/></radialGradient><clipPath id="dpc"><rect x="0" y="100" width="200" height="100"/></clipPath></defs>
+<ellipse cx="100" cy="100" rx="92" ry="24" transform="rotate(-18 100 100)" fill="none" stroke="rgba(255,232,250,.5)" stroke-width="6"/>
+<circle cx="100" cy="100" r="52" fill="url(#dpg)"/><path d="M52 88Q100 102 148 84M50 112Q100 126 150 108" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>
+<g transform="rotate(-18 100 100)" clip-path="url(#dpc)"><ellipse cx="100" cy="100" rx="92" ry="24" fill="none" stroke="rgba(255,238,252,.8)" stroke-width="6"/></g></svg>
+<i class="dcloud c1"></i><i class="dcloud c2"></i></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="props" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rkf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7a4c4"/><stop offset="1" stop-color="#55536f"/></linearGradient></defs></svg>
+  <div class="sat-w"><svg class="sat" viewBox="0 0 120 70"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e97d8"/><stop offset="1" stop-color="#2d4a85"/></linearGradient><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0b8"/><stop offset="1" stop-color="#b59a62"/></linearGradient></defs>
+<g stroke="#a9c3ef" stroke-width=".8" fill="url(#spg)"><rect x="2" y="22" width="38" height="26" rx="1.5"/><rect x="80" y="22" width="38" height="26" rx="1.5"/></g>
+<g stroke="#a9c3ef" stroke-width=".6" opacity=".7"><path d="M14.7 22V48M27.3 22V48M2 35H40M92.7 22V48M105.3 22V48M80 35H118"/></g>
+<rect x="40" y="33" width="8" height="4" fill="#8e93a8"/><rect x="72" y="33" width="8" height="4" fill="#8e93a8"/>
+<rect x="46" y="21" width="28" height="28" rx="5" fill="url(#sbg)" stroke="#7a6a44" stroke-width="1"/><rect x="51" y="27" width="18" height="6" rx="2" fill="#6b5d3c" opacity=".35"/>
+<path d="M60 21V13" stroke="#cfd6e8" stroke-width="1.6"/><ellipse cx="60" cy="10" rx="10" ry="4.2" fill="#e3e9f7" stroke="#9aa6c4" stroke-width=".8" transform="rotate(-20 60 10)"/>
+<circle class="sat-led" cx="60" cy="40" r="2.3" fill="#ff7a8c"/></svg></div>
+  <div class="comet"><i></i></div>
+  <div class="ast-w"><svg class="rk" style="width:34px;left:0px;top:6px;animation-duration:38s;animation-direction:normal" viewBox="0 0 32 32"><path d="M9 3L22 2L30 11L28 23L17 30L5 22L3 10Z" fill="url(#rkf)" stroke="#8b88a6" stroke-width=".8"/><circle cx="14" cy="12" r="3" fill="#4d4b66" opacity=".5"/><circle cx="21" cy="21" r="2.2" fill="#4d4b66" opacity=".45"/></svg><svg class="rk" style="width:22px;left:46px;top:26px;animation-duration:27s;animation-direction:reverse" viewBox="0 0 32 32"><path d="M9 3L22 2L30 11L28 23L17 30L5 22L3 10Z" fill="url(#rkf)" stroke="#8b88a6" stroke-width=".8"/><circle cx="14" cy="12" r="3" fill="#4d4b66" opacity=".5"/><circle cx="21" cy="21" r="2.2" fill="#4d4b66" opacity=".45"/></svg><svg class="rk" style="width:15px;left:78px;top:2px;animation-duration:19s;animation-direction:normal" viewBox="0 0 32 32"><path d="M9 3L22 2L30 11L28 23L17 30L5 22L3 10Z" fill="url(#rkf)" stroke="#8b88a6" stroke-width=".8"/><circle cx="14" cy="12" r="3" fill="#4d4b66" opacity=".5"/><circle cx="21" cy="21" r="2.2" fill="#4d4b66" opacity=".45"/></svg></div>
+</div>
+<div class="planet p1" aria-hidden="true"><svg viewBox="0 0 260 200"><defs>
+<radialGradient id="pg1" cx=".34" cy=".3" r=".9"><stop offset="0" stop-color="#f3e4cf"/><stop offset=".45" stop-color="#c3a6bd"/><stop offset=".8" stop-color="#6f6597"/><stop offset="1" stop-color="#2d2950"/></radialGradient>
+<radialGradient id="ps1" cx=".3" cy=".25" r=".95"><stop offset=".5" stop-color="#050818" stop-opacity="0"/><stop offset="1" stop-color="#050818" stop-opacity=".75"/></radialGradient>
+<linearGradient id="pr1" x1="0" x2="1"><stop offset="0" stop-color="#f0dcc4" stop-opacity=".12"/><stop offset=".5" stop-color="#f6e6d0" stop-opacity=".78"/><stop offset="1" stop-color="#cdbcf0" stop-opacity=".3"/></linearGradient>
+<clipPath id="pc1"><circle cx="130" cy="100" r="62"/></clipPath><clipPath id="pf1"><rect x="0" y="100" width="260" height="120"/></clipPath></defs>
+<g transform="rotate(-16 130 100)" fill="none" stroke="url(#pr1)"><ellipse cx="130" cy="100" rx="120" ry="27" stroke-width="9"/><ellipse cx="130" cy="100" rx="101" ry="21" stroke-width="3.5"/></g>
+<circle cx="130" cy="100" r="62" fill="url(#pg1)"/>
+<g clip-path="url(#pc1)" fill="none"><path d="M60 76Q130 92 200 70" stroke="#ffd9b0" stroke-opacity=".34" stroke-width="9"/><path d="M60 104Q130 120 200 98" stroke="#8f78c4" stroke-opacity=".32" stroke-width="12"/><path d="M66 128Q130 140 196 122" stroke="#ffd9b0" stroke-opacity=".22" stroke-width="7"/><circle cx="130" cy="100" r="62" fill="url(#ps1)"/></g>
+<g transform="rotate(-16 130 100)" clip-path="url(#pf1)"><g fill="none" stroke="url(#pr1)"><ellipse cx="130" cy="100" rx="120" ry="27" stroke-width="9"/><ellipse cx="130" cy="100" rx="101" ry="21" stroke-width="3.5"/></g></g></svg></div>
+<div class="planet p2" aria-hidden="true"><svg viewBox="0 0 140 140"><defs>
+<radialGradient id="pg2" cx=".33" cy=".3" r=".9"><stop offset="0" stop-color="#d6f4ee"/><stop offset=".5" stop-color="#6fb0b8"/><stop offset="1" stop-color="#1f4766"/></radialGradient>
+<radialGradient id="ps2" cx=".3" cy=".25" r=".95"><stop offset=".5" stop-color="#030a1c" stop-opacity="0"/><stop offset="1" stop-color="#030a1c" stop-opacity=".75"/></radialGradient>
+<clipPath id="pc2"><circle cx="70" cy="70" r="48"/></clipPath></defs>
+<circle cx="70" cy="70" r="51" fill="none" stroke="#9fe7ee" stroke-opacity=".3" stroke-width="4" style="filter:blur(2.5px)"/>
+<circle cx="70" cy="70" r="48" fill="url(#pg2)"/>
+<g clip-path="url(#pc2)"><path d="M34 60C42 48 56 50 60 58C64 66 54 74 44 72C36 71 30 68 34 60Z" fill="#dff5e4" fill-opacity=".42"/><path d="M78 84C90 78 102 84 100 94C98 102 84 104 78 98C74 93 74 87 78 84Z" fill="#dff5e4" fill-opacity=".38"/>
+<path d="M26 50Q70 36 114 54M24 92Q70 106 118 86" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="48" fill="url(#ps2)"/></g>
+<g class="p2o"><circle cx="134" cy="70" r="5" fill="#cfd3df"/><circle cx="135.5" cy="68.5" r="2" fill="#fff" fill-opacity=".6"/></g></svg></div>
+
+<main id="app">
+  <section class="screen on" id="s0">
+    <div class="logo" role="img" aria-label="Misi Angkasa">
+      <span class="lg l1">Misi</span>
+      <svg class="lg-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6C56 34 66 44 94 50C66 56 56 66 50 94C44 66 34 56 6 50C34 44 44 34 50 6Z" fill="#c4c070" stroke="#0c0a16" stroke-width="7" stroke-linejoin="round"/></svg>
+      <span class="lg l2">Angkasa</span>
+    </div>
+    <p class="sub">4 misi kecil untuk menjelajahi galaksi!</p>
+    <div class="launch-wrap"><button id="start">Launch Mission</button></div>
+    <span class="sp" style="left:12%;top:16%;font-size:1.3rem" aria-hidden="true">✦</span>
+    <span class="sp" style="right:11%;top:62%;font-size:.95rem;animation-delay:-1s" aria-hidden="true">✧</span>
+    <span class="sp" style="left:18%;bottom:14%;font-size:.8rem;animation-delay:-1.8s" aria-hidden="true">✦</span>
+  </section>
+
+  
+
+  <section class="screen" id="g1">
+    <h1>Misi 1</h1>
+    <p>Isi bahan bakar roket dulu: tangkap 6 bintang yang lagi kabur!</p>
+    <div class="tag" id="cnt">✦ 0/6</div>
+    <div class="field" id="field"></div>
+  </section>
+
+  <section class="screen" id="g2">
+    <h1>Misi 2</h1>
+    <p class="sub">Tes astronot, tanpa jawaban salah.</p>
+    <p id="q"></p>
+    <div class="opts" id="opts"></div>
+  </section>
+
+
+<section class="screen" id="g3">
+  <div class="tag">SEKTOR TAK TERPETAKAN</div>
+  <h1>Misi 3: Planet Misterius</h1>
+  <p class="planet-intro">Ada lima planet asing yang belum pernah tercatat di peta galaksi. Geser layar untuk memutar galaksi, lalu ketuk satu planet untuk terbang dan mendarat di sana. Santai saja, tidak ada batas waktu!</p>
+  <div class="explore-progress"><span id="planet-progress">0 dari 5 planet ditemukan</span><strong id="planet-percent">0%</strong></div>
+  <div class="explore-track"><i id="planet-progress-fill"></i></div>
+  <div id="space3d" aria-label="Galaksi 3D lima planet misterius"><canvas id="c3d"></canvas><div class="warp" id="warp"></div><div class="space-hint" id="space-hint">Geser untuk memutar galaksi · ketuk sebuah planet untuk terbang ke sana</div><div id="pdet" aria-live="polite"></div><div id="wrapup" hidden><div class="wu-card"><div class="wu-star">✦</div><h3>Laporan Misi 3</h3><p>Kamu sudah menjelajahi kelima planet: hutan kristal yang berkilau, lembah lava yang hangat, pulau awan yang melayang, hutan jamur yang berpendar mengikuti musik, dan gurun emas penyimpan mimpi.</p><p>Setiap planet punya keunikan dan rahasianya sendiri, dan semua datanya sudah tercatat rapi di peta galaksi.</p><p class="wu-end">Waktunya kembali ke roket dan bersiap meluncur. Yuk lanjut ke misi berikutnya.</p><button id="wu-ok">Siap, lanjut ✨</button></div></div></div>
+  <p class="sub" id="explore-hint">Pilih planet mana saja untuk memulai penjelajahan.</p>
+  <button id="to-mission4" disabled>Lanjut ke Misi 4</button>
+</section>
+
+<section class="screen" id="g4">
+  <h1>Misi 4</h1>
+  <p>Siapkan roketmu! Tahan tombol untuk mengisi tenaga mesin, lalu bersiaplah meluncur ke planet berikutnya.</p>
+
+  <div class="launch-scene" id="launch-scene">
+    <div class="launch-glow"></div>
+    <svg class="launch-rocket" id="launch-rocket" viewBox="0 0 64 110" aria-hidden="true">
+      <defs><linearGradient id="rkg" x1="0" x2="1"><stop offset="0" stop-color="#c3cde6"/><stop offset=".45" stop-color="#fbf8ee"/><stop offset="1" stop-color="#dcd9ee"/></linearGradient></defs>
+      <path d="M20 66L5 92V101L22 91Z" fill="#a8628f"/><path d="M44 66L59 92V101L42 91Z" fill="#a8628f"/>
+      <path d="M32 2C46 18 50 42 48 80H16C14 42 18 18 32 2Z" fill="url(#rkg)"/>
+      <path d="M32 2C38 9 42 16 44 24H20C22 16 26 9 32 2Z" fill="#c27aa8"/>
+      <path d="M17 62H47L47.6 67H16.4Z" fill="#78a2cb" opacity=".85"/>
+      <circle cx="32" cy="44" r="8.5" fill="#1b2344" stroke="#78a2cb" stroke-width="3"/><circle cx="29.3" cy="41.3" r="2.3" fill="#d6e8ff" opacity=".85"/>
+      <path d="M22 80H42L39 89H25Z" fill="#5f6483"/><path d="M32 6V18" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <svg class="launch-exhaust" id="launch-exhaust" viewBox="0 0 40 70" aria-hidden="true">
+      <defs><linearGradient id="flg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c0"/><stop offset=".45" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff7a8c" stop-opacity="0"/></linearGradient></defs>
+      <path d="M20 0C34 18 30 46 20 68C10 46 6 18 20 0Z" fill="url(#flg)"/><path d="M20 6C28 20 26 38 20 52C14 38 12 20 20 6Z" fill="#fffbe6" opacity=".9"/>
+    </svg>
+    <div class="launch-smoke"></div>
+  </div>
+
+  <div class="bar"><i id="fill"></i></div>
+  <div class="hint" id="hold-hint">Mesin roket belum dinyalakan...</div>
+  <button id="hold">Tahan untuk meluncur </button>
+</section>
+
+  <section class="screen" id="g5">
+    <h1>Mendarat</h1>
+    <img loading="lazy" decoding="async" class="meme" style="max-height:30vh" src="assets/images/meme-01.jpg" alt="Anjing kecil melet dengan gestur santai">
+    <p id="greet"></p>
+    <button id="next1">Lanjut</button>
+  </section>
+
+  <section class="screen" id="s2">
+    <img loading="lazy" decoding="async" class="meme" src="assets/images/meme-02.jpg" alt="Anjing putih-cokelat dengan emoji jempol">
+    <div class="tag">✦ MISI RAHASIA ✦</div>
+    <h1 style="font-size:1.65rem">Misi Rahasia Terakhir!</h1>
+    <p>Markas menemukan satu <span class="hl">lencana langka</span> yang tersembunyi di planet ini.</p>
+    <p class="sub">Mau kamu ambil? Hati-hati, tombol "Nanti dulu" katanya licin banget...</p>
+    <div class="row" id="btns">
+      <button id="yes">Ambil lencananya!</button>
+      <button id="no" class="ghost">Nanti dulu</button>
+    </div>
+    <div class="hint" id="hint" aria-live="polite"></div>
+  </section>
+
+  <section class="screen" id="s3">
+    <img loading="lazy" decoding="async" class="meme" src="assets/images/meme-03.jpg" alt="Anak kucing abu-abu dengan emoji tangan melambai">
+    <p>Tinggal satu langkah lagi, Astronot! Lencana ini hanya bisa diklaim oleh penjelajah yang sudah menyelesaikan semua misi.</p>
+    <p class="ask">Siap <b>mengklaim lencana</b> dan menutup misi?</p>
+    <p class="sub" style="font-size:.95rem">Kalau masih mau santai dulu, boleh juga kok. Pilih sesuai maumu 🙂</p>
+    <button id="ok">KLAIM LENCANA</button>
+    <button id="belum" class="ghost" type="button">Lewati dulu</button>
+  </section>
+
+  <section class="screen" id="s4y">
+    <div class="floaters" aria-hidden="true"><img loading="lazy" decoding="async" class="fi fa" alt="" src="assets/images/meme-04.jpg"><img loading="lazy" decoding="async" class="fi fb" alt="" src="assets/images/meme-05.jpg"><img loading="lazy" decoding="async" class="fi fc" alt="" src="assets/images/meme-06.jpg"></div>
+    <img loading="lazy" decoding="async" class="meme" src="assets/images/meme-07.jpg" alt="Kucing hitam berpose lucu dengan hati merah di atas kepala">
+    <div class="tag">🏅 LENCANA DIDAPATKAN</div>
+    <p>Misi selesai! Kamu resmi jadi <b id="badge">Penjelajah Galaksi</b>. Markas bangga banget sama kamu!</p>
+    <button id="again">Main lagi 🚀</button>
+    <p class="sub" style="font-size:.9rem">Ada 3 tipe astronot lho. Coba jawab berbeda di Misi 2 dan lihat hasilnya.</p>
+  </section>
+
+  <section class="screen" id="s4n">
+    <div class="floaters soft" aria-hidden="true"><img loading="lazy" decoding="async" class="fi fa" alt="" src="assets/images/meme-08.jpg"><img loading="lazy" decoding="async" class="fi fb" alt="" src="assets/images/meme-09.jpg"></div>
+    <img loading="lazy" decoding="async" class="meme" src="assets/images/meme-01.jpg" alt="Anjing kecil melet dengan gestur santai">
+    <p>Siap, lencananya dititipkan di markas dulu. Misinya bisa dilanjutkan kapan pun kamu mau, santai aja!</p>
+    <button id="again2">Coba lagi dari awal 🚀</button>
+    <p class="sub" style="font-size:.9rem">Makasih sudah menjelajah bareng!</p>
+  </section>
+</main>
+
+<audio id="mLove" preload="none" src="assets/audio/track-01.mp3"></audio>
+<audio id="mSad" preload="none" src="assets/audio/track-02.mp3"></audio>
+<audio id="mPool" preload="none" loop src="assets/audio/track-03.mp3"></audio>
+<button id="sfx-toggle" aria-label="Nyalakan atau matikan suara" title="Suara">🔊</button>
+<script src="assets/vendor/three.r128.min.js"></script>
+<script>
+// ====== PENGATURAN (opsional) ======
+const NAMA = '';   // nama/julukan pemain untuk sapaan. Kosongkan ('') untuk memakai "Astronot"
+// ===================================
+
+const $ = id => document.getElementById(id);
+const show = id => {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  $(id).classList.add('on');document.body.dataset.scr=id;document.body.classList.toggle('home',id==='s0');document.body.classList.toggle('dream',['g5','s2','s3','s4y','s4n'].includes(id));document.body.classList.toggle('joy',id==='s4y');if(id==='g5'){const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),1600);}
+  window.scrollTo(0, 0);
+};
+
+$('greet').textContent = 'Selamat datang di planet tujuan, ' + (NAMA || 'Astronot') + '! Keempat misi sudah kamu selesaikan. Tapi kabarnya masih ada satu misi rahasia yang tersembunyi di sini...';
+$('start').onclick = () => { show('g1'); game1(); };
+$('next1').onclick = () => show('s2');
+
+// ---- Misi 1: tangkap bintang ----
+function game1() {
+  const f = $('field'), N = 6; let got = 0; const timers = [];
+  f.innerHTML = ''; $('cnt').textContent = '★ 0/' + N;
+  const place = el => {
+    el.style.left = Math.random() * Math.max(0, f.clientWidth - 52) + 'px';
+    el.style.top = Math.random() * Math.max(0, f.clientHeight - 52) + 'px';
+  };
+  for (let i = 0; i < N; i++) {
+    const st = document.createElement('button');
+    st.className = 'star'; st.textContent = '★'; st.setAttribute('aria-label', 'Bintang');
+    f.appendChild(st); place(st);
+    const t = setInterval(() => place(st), 1100 + i * 150);
+    timers.push(t);
+    st.onclick = () => {
+      clearInterval(t); st.classList.add('got'); got++;
+      $('cnt').textContent = '★ ' + got + '/' + N;
+      if (got === N) { timers.forEach(clearInterval); setTimeout(() => { show('g2'); quiz(); }, 600); }
+    };
+  }
+}
+
+
+// ---- Misi 2: tes astronot ----
+const QS = [
+  [
+    'Saat tiba di planet baru, kamu lebih suka melakukan apa?',
+    [
+      'Menjelajahi tempat-tempat yang belum pernah dikunjungi',
+      'Mencari tempat yang cocok untuk menikmati suasana',
+      'Menemukan tempat makan yang menarik (kalo ada sihh)'
+    ]
+  ],
+  [
+    'Kalau sedang punya waktu luang, kamu lebih memilih...',
+    [
+      'Jalan-jalan dan mencari suasana baru',
+      'Menikmati waktu santai sambil nonton atau mendengarkan musik',
+      'Mencari makanan dan minuman enak'
+    ]
+  ],
+  [
+    'Kalau lagi punya waktu lama di planet baru, kamu lebih suka...',
+    [
+      'Keliling sambil ngobrol bareng kru',
+      'Duduk santai sambil menikmati pemandangan',
+      'Bahas apa saja sampai nggak sadar waktu berlalu'
+    ]
+  ]
+];
+
+const TYPES = [
+  'Tim Penjelajah',
+  'Tim Penikmat Suasana',
+  'Tim Kuliner'
+];
+
+// Arah tiap pilihan jawaban (urutannya sama dengan pilihan di QS):
+// 0 = Penjelajah, 1 = Penikmat Suasana, 2 = Kuliner, -1 = netral (tidak menambah skor tipe mana pun, hanya jadi sifat bonus).
+// Soal 3 pilihan ke-3 ("Bahas apa saja...") bukan soal makanan, jadi netral. Mau dihitung Kuliner? Ganti -1 jadi 2.
+const TYPE_MAP = [[0, 1, 2], [0, 1, 2], [0, 1, -1]];
+
+// Hitung hasil dari ketiga jawaban: tipe dengan jawaban terbanyak menang.
+// Kalau seimbang, tipe dari jawaban pertama yang jadi penentu.
+function quizResult(ans) {
+  const types = ans.map((k, q) => TYPE_MAP[q][k]);
+  const score = TYPES.map((_, t) => types.filter(x => x === t).length);
+  const top = Math.max(...score), tied = score.map((v, t) => v === top ? t : -1).filter(t => t >= 0);
+  const first = types.find(t => t >= 0);
+  return {types, score, tie: tied.length > 1, win: tied.length === 1 || !tied.includes(first) ? tied[0] : first};
+}
+
+// ---- Maskot hasil tes (SVG) ----
+// Tiga maskot hasil tes Misi 2 (SVG, viewBox 0 0 160 160)
+const MAS = {};
+MAS.E = `<svg class="res-mas" viewBox="0 0 160 160" role="img" aria-label="Maskot alien penjelajah bertopi safari membawa bendera dan teropong">
+<defs><radialGradient id="mxE" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="#c2f6e6"/><stop offset=".55" stop-color="#6fd3bd"/><stop offset="1" stop-color="#37979e"/></radialGradient></defs>
+<ellipse cx="80" cy="147" rx="42" ry="6" fill="#000" opacity=".28"/>
+<path class="mx-tw" d="M20 36l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#fff3b0"/>
+<path class="mx-tw b" d="M142 128l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#c9f2ff"/>
+<g class="mx-pole"><path d="M133 96V44" stroke="#d9b36a" stroke-width="3.4" stroke-linecap="round"/>
+<g class="mx-cloth"><path d="M134.5 45L157 53L134.5 63Z" fill="#ff8fb8"/><path d="M144 53.2l1.3 2.8 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#fff6c0"/></g></g>
+<path d="M46 106Q30 102 27 86" stroke="#55bfae" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="27" cy="83" r="6.2" fill="#6fd3bd"/>
+<path d="M114 107Q128 110 133 97" stroke="#55bfae" stroke-width="10" stroke-linecap="round" fill="none"/>
+<ellipse cx="65" cy="142" rx="13" ry="6.5" fill="#37979e"/><ellipse cx="95" cy="142" rx="13" ry="6.5" fill="#37979e"/>
+<path d="M42 104C42 68 60 48 80 48C100 48 118 68 118 104C118 128 102 142 80 142C58 142 42 128 42 104Z" fill="url(#mxE)"/>
+<circle cx="133" cy="97" r="6.2" fill="#6fd3bd"/>
+<path d="M64 112Q80 128 96 112" stroke="#343a5c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="72.5" cy="124" r="7" fill="#4b5279" stroke="#9aa4d4" stroke-width="1.5"/><circle cx="87.5" cy="124" r="7" fill="#4b5279" stroke="#9aa4d4" stroke-width="1.5"/><rect x="76" y="120.5" width="8" height="5.5" rx="1.5" fill="#343a5c"/>
+<circle cx="70.5" cy="121.8" r="1.9" fill="#fff" opacity=".75"/><circle cx="85.5" cy="121.8" r="1.9" fill="#fff" opacity=".75"/>
+<ellipse cx="67" cy="84" rx="6" ry="7.2" fill="#12313a"/><ellipse cx="93" cy="84" rx="6" ry="7.2" fill="#12313a"/>
+<circle cx="69" cy="81.4" r="2.5" fill="#fff"/><circle cx="95" cy="81.4" r="2.5" fill="#fff"/><circle cx="65.4" cy="87" r="1.1" fill="#fff" opacity=".8"/><circle cx="91.4" cy="87" r="1.1" fill="#fff" opacity=".8"/>
+<ellipse cx="55.5" cy="96" rx="5.6" ry="3.4" fill="#ff9fb6" opacity=".78"/><ellipse cx="104.5" cy="96" rx="5.6" ry="3.4" fill="#ff9fb6" opacity=".78"/>
+<path d="M73 96Q80 104 87 96" stroke="#12313a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M80 38V25" stroke="#37979e" stroke-width="3" stroke-linecap="round"/><circle class="mx-tw" cx="80" cy="21.5" r="4.6" fill="#fff6a8"/>
+<ellipse cx="80" cy="58" rx="41" ry="9.5" fill="#cfa45c"/>
+<path d="M56 57C56 32 104 32 104 57Z" fill="#e9c984"/>
+<path d="M56.5 52Q80 60 103.5 52L104 57Q80 65 56 57Z" fill="#b85f4c"/>
+<path d="M67 47Q80 42 93 47" stroke="#fff" stroke-opacity=".4" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg>`;
+MAS.M = `<svg class="res-mas" viewBox="0 0 160 160" role="img" aria-label="Maskot alien santai berheadphone duduk di bulan sabit sambil minum teh hangat">
+<defs><radialGradient id="mxM" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="#e6dcff"/><stop offset=".55" stop-color="#b6a3ee"/><stop offset="1" stop-color="#7c69c4"/></radialGradient>
+<linearGradient id="mxMo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#ecd096"/></linearGradient></defs>
+<path class="mx-tw" d="M24 34l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#fff3b0"/>
+<path class="mx-tw b" d="M136 24l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#ffd0ec"/>
+<path class="mx-tw c" d="M144 100l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#c9f2ff"/>
+<g class="mx-note"><path d="M118 44V26l12-3.5V40" stroke="#ffd9ef" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="114.5" cy="45" rx="5.2" ry="3.7" fill="#ffd9ef"/><ellipse cx="126.5" cy="41.5" rx="5.2" ry="3.7" fill="#ffd9ef"/></g>
+<g class="mx-note b"><path d="M30 70V54" stroke="#cfe9ff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M30 54q6 1 7 7" stroke="#cfe9ff" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="26.8" cy="71" rx="4.8" ry="3.4" fill="#cfe9ff"/></g>
+<g transform="translate(0 -4)">
+<path d="M46 88C46 60 62 44 80 44C98 44 114 60 114 88C114 108 100 116 80 116C60 116 46 108 46 88Z" fill="url(#mxM)"/>
+<path d="M47 80C47 36 113 36 113 80" stroke="#ffa6d4" stroke-width="6.4" fill="none" stroke-linecap="round"/>
+<rect x="39.5" y="71" width="14" height="23" rx="6.5" fill="#ff8fc6"/><rect x="106.5" y="71" width="14" height="23" rx="6.5" fill="#ff8fc6"/>
+<rect x="43" y="75" width="5" height="15" rx="2.5" fill="#ffd2ec" opacity=".75"/><rect x="112" y="75" width="5" height="15" rx="2.5" fill="#ffd2ec" opacity=".75"/>
+<path d="M63 80Q68 73 73 80" stroke="#2c1a52" stroke-width="3.3" fill="none" stroke-linecap="round"/><path d="M87 80Q92 73 97 80" stroke="#2c1a52" stroke-width="3.3" fill="none" stroke-linecap="round"/>
+<ellipse cx="59" cy="90" rx="5.4" ry="3.3" fill="#ff9fc4" opacity=".7"/><ellipse cx="101" cy="90" rx="5.4" ry="3.3" fill="#ff9fc4" opacity=".7"/>
+<path d="M75 91Q80 97 85 91" stroke="#2c1a52" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M68 103H92L89.5 120Q80 123 70.5 120Z" fill="#fff4f8"/><path d="M92 106q8-1 8 5t-9 5" stroke="#fff4f8" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M69.4 109H90.6L89.8 114H70.2Z" fill="#ffc7e0" opacity=".85"/>
+<ellipse cx="66" cy="107" rx="6" ry="5" fill="#a794e6"/><ellipse cx="94" cy="107" rx="6" ry="5" fill="#a794e6"/>
+</g>
+<g transform="translate(0 12)"><path d="M22 100A62 62 0 0 0 138 100A76 30 0 0 1 22 100Z" fill="url(#mxMo)"/>
+<circle cx="45" cy="113" r="3.2" fill="#d9bd7e" opacity=".55"/><circle cx="62" cy="125" r="2.2" fill="#d9bd7e" opacity=".5"/><circle cx="108" cy="119" r="3.6" fill="#d9bd7e" opacity=".5"/><circle cx="88" cy="127" r="1.8" fill="#d9bd7e" opacity=".5"/></g>
+</svg>`;
+MAS.K = `<svg class="res-mas" viewBox="0 0 160 160" role="img" aria-label="Maskot alien koki bertopi koki membawa bubble tea dan garpu">
+<defs><radialGradient id="mxK" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="#ffe6bf"/><stop offset=".55" stop-color="#ffab74"/><stop offset="1" stop-color="#ee7650"/></radialGradient></defs>
+<ellipse cx="80" cy="147" rx="42" ry="6" fill="#000" opacity=".28"/>
+<path class="mx-tw" d="M146 40l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#fff3b0"/>
+<path class="mx-tw b" d="M16 112l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#ffd0ec"/>
+<g class="mx-donut"><path fill-rule="evenodd" d="M126 22a12 12 0 1 0 .01 0zM126 29.5a4.5 4.5 0 1 1-.01 0z" fill="#f7b4d2"/><path d="M118 20q8-5 16 0" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#fff6c0"><rect x="119" y="27" width="4" height="1.8" rx=".9" transform="rotate(30 121 28)"/><rect x="131" y="26" width="4" height="1.8" rx=".9" transform="rotate(-40 133 27)"/><rect x="127" y="35" width="4" height="1.8" rx=".9" transform="rotate(75 129 36)"/></g></g>
+<path d="M30 92V62" stroke="#dfe3f2" stroke-width="3.4" stroke-linecap="round"/><path d="M23.5 64H36.5M23.5 64V54M30 64V52M36.5 64V54" stroke="#dfe3f2" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<path d="M46 106Q32 102 30 92" stroke="#f08a5c" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="30" cy="90" r="6.2" fill="#ffab74"/>
+<ellipse cx="65" cy="142" rx="13" ry="6.5" fill="#d9663f"/><ellipse cx="95" cy="142" rx="13" ry="6.5" fill="#d9663f"/>
+<path d="M42 104C42 68 60 48 80 48C100 48 118 68 118 104C118 128 102 142 80 142C58 142 42 128 42 104Z" fill="url(#mxK)"/>
+<path d="M112 110Q122 112 126 106" stroke="#f08a5c" stroke-width="10" stroke-linecap="round" fill="none"/>
+<path d="M118 97H144L140 133Q131 136 122 133Z" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M120 108H142L139.6 131Q131 134 122.4 131Z" fill="#c9915f"/><path d="M120 108H142L141.6 113Q131 117 120.4 113Z" fill="#ecd0aa"/>
+<g fill="#3b2420"><circle cx="126" cy="126" r="2.7"/><circle cx="132" cy="128" r="2.7"/><circle cx="137" cy="125.5" r="2.7"/><circle cx="129" cy="121" r="2.7"/><circle cx="135" cy="120.5" r="2.7"/></g>
+<ellipse cx="131" cy="97" rx="14" ry="4.4" fill="#fff"/><path d="M133 96L139 64" stroke="#ff6f9f" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="123" cy="107" r="6" fill="#ffab74"/>
+<ellipse cx="67" cy="84" rx="6.4" ry="7.6" fill="#4a1f1a"/><ellipse cx="93" cy="84" rx="6.4" ry="7.6" fill="#4a1f1a"/>
+<circle cx="69.2" cy="81.2" r="2.6" fill="#fff"/><circle cx="95.2" cy="81.2" r="2.6" fill="#fff"/><circle cx="65.2" cy="87.4" r="1.2" fill="#fff" opacity=".85"/><circle cx="91.2" cy="87.4" r="1.2" fill="#fff" opacity=".85"/>
+<ellipse cx="55" cy="97" rx="5.8" ry="3.5" fill="#ff7f9a" opacity=".7"/><ellipse cx="105" cy="97" rx="5.8" ry="3.5" fill="#ff7f9a" opacity=".7"/>
+<path d="M69 95Q80 118 91 95Z" fill="#7a2530"/><path d="M74.5 102Q80 98.5 85.5 102Q80 109 74.5 102Z" fill="#ff8fa3"/>
+<path d="M60 56C50 56 47 40 59 38C58 26 76 22 81 30C86 22 104 26 102 38C113 40 110 56 100 56Z" fill="#fffaf4" stroke="#eadff0" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M60 52H100V62Q80 67 60 62Z" fill="#fff" stroke="#eadff0" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M66 33Q72 29 78 31" stroke="#eadff0" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+const RES = [
+  {cls: 'e', emo: '🧭', label: 'Penjelajah', title: 'Kapten Kompas', art: MAS.E, n: ['#e4fff6', '#8ee6cf', '#b9d9ff'],
+   desc: 'Kamu astronot yang nggak betah diam. Tempat baru dan sudut yang belum pernah didatangi selalu terasa kayak panggilan petualangan.',
+   stats: [['Rasa penasaran', 96], ['Insting arah', 84], ['Tahan jalan jauh', 91]]},
+  {cls: 'm', emo: '🌙', label: 'Penikmat Suasana', title: 'Penjaga Senja Galaksi', art: MAS.M, n: ['#f2eaff', '#c8b7f5', '#ffd0ec'],
+   desc: 'Kamu astronot yang paling jago bikin momen terasa nyaman: pemandangan bagus, musik yang pas, dan waktu yang jalan pelan-pelan.',
+   stats: [['Skill santai', 97], ['Peka suasana', 90], ['Selera playlist', 86]]},
+  {cls: 'k', emo: '🍜', label: 'Kuliner', title: 'Koki Komet', art: MAS.K, n: ['#fff2dc', '#ffc58a', '#ff9fb3'],
+   desc: 'Radar kamu paling peka soal makanan dan minuman enak. Tiap planet baru dinilai dari menu andalannya.',
+   stats: [['Radar makanan', 98], ['Jago pilih menu', 89], ['Ahli minuman', 92]]}
+];
+
+const ORBIT = '<svg class="res-orb" viewBox="0 0 200 168" aria-hidden="true"><g transform="rotate(-16 100 88)"><ellipse cx="100" cy="88" rx="94" ry="27" fill="none" style="stroke:rgba(var(--rgb),.42)" stroke-width="1.4" stroke-dasharray="3 5"/>' +
+  '<circle r="5" style="fill:rgb(var(--rgb))"><animateMotion dur="9s" repeatCount="indefinite" path="M6 88A94 27 0 1 1 194 88A94 27 0 1 1 6 88"/></circle></g>' +
+  '<g transform="rotate(14 100 88)"><ellipse cx="100" cy="88" rx="78" ry="20" fill="none" style="stroke:rgba(var(--rgb),.22)" stroke-width="1.2"/>' +
+  '<circle r="3" fill="#fff3b0"><animateMotion dur="13s" repeatCount="indefinite" path="M178 88A78 20 0 1 0 22 88A78 20 0 1 0 178 88"/></circle></g></svg>';
+
+function resultCard(r) {
+  const T = RES[r.win], n = r.score[r.win];
+  const chips = r.types.map((t, i) => '<span class="c' + (t === r.win ? ' on' : '') + '" title="' + (t >= 0 ? RES[t].label : 'Betah ngobrol') + '"><b>' + (i + 1) + '</b>' + (t >= 0 ? RES[t].emo : '💬') + '</span>').join('');
+  let sum = n === 3 ? 'Ketiga jawabanmu kompak mengarah ke sini!' : r.tie ? 'Jawabanmu seimbang, jadi pilihan pertamamu yang jadi penentu.' : n + ' dari 3 jawabanmu mengarah ke ' + TYPES[r.win] + '.';
+  if (r.types.includes(-1)) sum += ' Bonus sifat: betah ngobrol sampai lupa waktu\u00a0💬';
+  const stats = T.stats.map(([l, v], i) => '<div class="res-st" style="--w:' + v + '%;--d:' + (.7 + i * .15) + 's"><span>' + l + '</span><i><b></b></i><em>' + v + '%</em></div>').join('');
+  return '<div class="res ' + T.cls + '" role="group" aria-label="Hasil tes astronot: ' + TYPES[r.win] + '" style="--n1:' + T.n[0] + ';--n2:' + T.n[1] + ';--n3:' + T.n[2] + '">' +
+    '<div class="res-tag">✦ HASIL TES ASTRONOT ✦</div>' +
+    '<div class="res-art" id="resArt">' + ORBIT + T.art + '</div>' +
+    '<h2 class="res-name">' + TYPES[r.win] + '</h2>' +
+    '<div class="res-role">✦ ' + T.title + ' ✦</div>' +
+    '<p class="res-desc">' + T.desc + '</p>' +
+    '<div class="res-stats">' + stats + '</div>' +
+    '<div class="res-trail"><span>Jejak jawabanmu</span>' + chips + '</div>' +
+    '<p class="res-sum">' + sum + '</p>' +
+    '<p class="res-note">Menurut kalkulasi markas, tipe ini paling cocok memimpin misi berikutnya.</p>' +
+    '<button class="res-go">Lanjut ke Misi 3</button></div>';
+}
+
+let lastTitle = '';   // julukan hasil tes, dipakai di lencana akhir
+function quiz() {
+  let i = 0; const ans = [], sub = document.querySelector('#g2 > .sub');
+  $('q').hidden = false; sub.hidden = false;
+  const render = () => {
+    const box = $('opts'); box.innerHTML = '';
+    if (i === QS.length) {
+      $('q').hidden = true; sub.hidden = true;
+      const qr = quizResult(ans); lastTitle = RES[qr.win].title; box.innerHTML = resultCard(qr);
+      box.querySelector('.res-go').onclick = () => show('g3');
+      setTimeout(() => { try { sfx.sparkle(); } catch (e) {} if (typeof fxBurst === 'function' && $('resArt')) fxBurst($('resArt'), 20, {d: 110}); }, 380);
+      return;
+    }
+    $('q').textContent = (i + 1) + '/3  ' + QS[i][0];
+    QS[i][1].forEach((t, k) => {
+      const b = document.createElement('button'); b.className = 'ghost'; b.textContent = t;
+      b.onclick = () => { ans[i] = k; i++; render(); };
+      box.appendChild(b);
+    });
+  };
+  render();
+}
+
+
+// ---- Misi 3: jelajahi lima planet misterius ----
+const PLANETS = [
+  {name:'Auralis',species:'Kaum Lumin, si penjaga cahaya',description:'Planet hijau kebiruan dengan hutan kristal yang berkilau tiap malam. Lautannya penuh partikel bercahaya, jadi ombaknya kelihatan kayak langit bertabur bintang. Penghuninya ngobrol lewat pola cahaya di kulit mereka.',environment:'Hutan kristal dan lautan bercahaya',unique:'Hujan meteor kecil yang berubah jadi bunga cahaya'},
+  {name:'Vulkara',species:'Drakoni, si pengembara bara',description:'Kelihatannya panas dan galak, padahal Vulkara hangat dan nyaman. Ada lembah lava, dan gua-gua berisi batu yang bisa merekam suara. Drakoni, makhluk kecil bersisik, tinggal di kota batu di sekitar mata air panas.',environment:'Pegunungan lava dan gua mineral',unique:'Batunya bisa memutar ulang suara dari masa lalu'},
+  {name:'Nimboria',species:'Awanari, si penenun awan',description:'Hampir seluruh planet ini terbuat dari lautan awan. Pulau-pulau kecilnya melayang dan berpindah ikut angin. Awanari punya sayap tipis dan bikin rumah dari kabut yang dikeraskan.',environment:'Pulau melayang di atas lautan awan',unique:'Gravitasinya berubah pelan-pelan tiap matahari terbit'},
+  {name:'Mycelune',species:'Mikori, si penghuni hutan jamur',description:'Pohon-pohonnya berupa jamur raksasa, dan tanahnya berpendar ungu. Mikori tinggal berkelompok di bawah tudung jamur dan berbagi ingatan lewat jaringan akar yang tersambung ke seluruh hutan.',environment:'Hutan jamur raksasa dan danau ungu',unique:'Hutannya berpendar mengikuti irama musik'},
+  {name:'Solmara',species:'Solari, si pengumpul mimpi',description:'Planet keemasan dengan cincin tipis kayak pita. Kalau malam, pasirnya memantulkan mimpi yang pernah kamu bayangkan. Solari tinggal di kota kaca dan hobi mengoleksi cerita dari planet lain.',environment:'Gurun emas dan kota kaca',unique:'Pasirnya menampilkan bayangan mimpi di malam hari'}
+];
+const exploredPlanets = new Set();
+const TAGS=['Planet Cahaya','Planet Bara','Planet Awan','Planet Jamur','Planet Mimpi'];
+const ART=[
+'<path d="M26 56Q26 18 60 18Q94 18 94 56Z" fill="#7ee0c0"/><g stroke="#7ee0c0" stroke-width="6" stroke-linecap="round" fill="none"><path d="M34 58Q28 76 36 92"/><path d="M48 58Q44 80 50 102"/><path d="M72 58Q76 80 70 102"/><path d="M86 58Q92 76 84 92"/></g><circle cx="48" cy="42" r="5" fill="#123"/><circle cx="72" cy="42" r="5" fill="#123"/><circle cx="50" cy="40" r="1.8" fill="#fff"/><circle cx="74" cy="40" r="1.8" fill="#fff"/><path d="M54 50Q60 55 66 50" stroke="#123" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="38" cy="30" r="4" fill="#fff" opacity=".8"/><path d="M60 18V8" stroke="#bff" stroke-width="3"/><circle cx="60" cy="7" r="5" fill="#fff6a8"/>',
+'<ellipse cx="60" cy="108" rx="28" ry="5" fill="#0006"/><path d="M88 98Q112 102 106 82Q102 94 90 90Z" fill="#ff5a2a"/><path d="M31 66Q8 50 12 80Q22 80 31 76ZM89 66Q112 50 108 80Q98 80 89 76Z" fill="#e0603c"/><ellipse cx="60" cy="72" rx="30" ry="28" fill="#ff9c5a"/><ellipse cx="60" cy="82" rx="17" ry="17" fill="#ffd9a0"/><path d="M40 50L33 28L52 44ZM80 50L87 28L68 44Z" fill="#8e3c34"/><circle cx="50" cy="62" r="5" fill="#2a0d0a"/><circle cx="70" cy="62" r="5" fill="#2a0d0a"/><circle cx="52" cy="60" r="1.8" fill="#fff"/><circle cx="72" cy="60" r="1.8" fill="#fff"/><path d="M52 74Q60 80 68 74" stroke="#8e3c34" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M46 98l-4 8h10zM74 98l4 8H68z" fill="#e0603c"/>',
+'<g fill="#cfe6ff" opacity=".8"><ellipse cx="20" cy="58" rx="13" ry="24" transform="rotate(-20 20 58)"/><ellipse cx="100" cy="58" rx="13" ry="24" transform="rotate(20 100 58)"/></g><g fill="#f7fbff"><circle cx="38" cy="72" r="22"/><circle cx="62" cy="58" r="27"/><circle cx="84" cy="72" r="22"/><rect x="38" y="72" width="46" height="22"/></g><circle cx="50" cy="66" r="4.5" fill="#25406a"/><circle cx="74" cy="66" r="4.5" fill="#25406a"/><circle cx="51.500" cy="64.500" r="1.600" fill="#fff"/><circle cx="75.500" cy="64.500" r="1.600" fill="#fff"/><ellipse cx="42" cy="77" rx="5" ry="3" fill="#ffb3c8"/><ellipse cx="82" cy="77" rx="5" ry="3" fill="#ffb3c8"/><path d="M57 76Q62 81 67 76" stroke="#25406a" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M62 30Q56 20 62 12Q68 20 62 30Z" fill="#7fb8ff"/>',
+'<ellipse cx="60" cy="108" rx="26" ry="5" fill="#0006"/><path d="M50 110V96M70 110V96" stroke="#f0dcc0" stroke-width="8" stroke-linecap="round"/><path d="M44 62Q40 100 60 100Q80 100 76 62Z" fill="#f4e4cc"/><path d="M44 76Q32 80 30 90M76 76Q88 80 90 90" stroke="#f4e4cc" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M12 62Q12 14 60 14Q108 14 108 62Q60 74 12 62Z" fill="#c24ba8"/><g fill="#ffe4f6"><circle cx="36" cy="40" r="8"/><circle cx="66" cy="28" r="6"/><circle cx="86" cy="48" r="7"/><circle cx="54" cy="52" r="5"/></g><circle cx="52" cy="80" r="4" fill="#3a1a4a"/><circle cx="68" cy="80" r="4" fill="#3a1a4a"/><path d="M55 88Q60 92 65 88" stroke="#3a1a4a" stroke-width="2.500" fill="none" stroke-linecap="round"/><circle cx="46" cy="87" r="4" fill="#ffb3d6" opacity=".7"/><circle cx="74" cy="87" r="4" fill="#ffb3d6" opacity=".7"/>',
+'<g stroke="#ffd86a" stroke-width="5" stroke-linecap="round"><path d="M60 8V20M60 100V112M8 60H20M100 60H112M23 23l8 8M89 89l8 8M97 23l-8 8M31 89l-8 8"/></g><circle cx="60" cy="60" r="32" fill="#f2c94c"/><ellipse cx="60" cy="70" rx="50" ry="10" fill="none" stroke="#ffe9a0" stroke-width="4" transform="rotate(-14 60 70)"/><path d="M44 56Q50 50 56 56M64 56Q70 50 76 56" stroke="#5a3a0a" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M52 66Q60 74 68 66" stroke="#5a3a0a" stroke-width="3.500" fill="none" stroke-linecap="round"/><ellipse cx="42" cy="64" rx="5" ry="3" fill="#ff9f7a" opacity=".8"/><ellipse cx="78" cy="64" rx="5" ry="3" fill="#ff9f7a" opacity=".8"/><path d="M98 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff6c0"/>'];
+const HB=[
+['Pemalu di awal, tapi hangat banget kalau sudah nyaman.','Tiap malam kumpul bareng buat cerita soal hari itu.','Warna cahaya di kulitnya selalu jujur, jadi mereka mustahil jago main poker.'],
+['Blak-blakan, semangat, dan setia kawan.','Lomba lompat di lembah lava, abis itu tidur siang di batu hangat.','Kalau lagi semangat, ekornya mengeluarkan percikan api kecil. Jangan duduk terlalu dekat.'],
+['Santai, suka melamun, dan ngikut ke mana angin pergi.','Menenun selimut awan buat teman yang lagi sedih.','Rumahnya ikut terbang dibawa angin, jadi alamat mereka berganti tiap minggu.'],
+['Pendengar yang baik dan nggak buru-buru ambil keputusan.','Duduk melingkar di bawah satu tudung pas hujan, lalu gantian bercerita.','Suka goyang bareng, soalnya seluruh hutan ikut berpendar kalau ada musik.'],
+['Suka mendongeng, suka berkhayal, dan ramah sama orang asing.','Mengoleksi cerita dari planet lain, lalu mencatatnya di dinding kaca.','Menuliskan mimpi orang lain di dinding kaca, lalu membacanya keras-keras tiap malam.']];
+const EX=[
+'<div class="x"><h3>Bahasa Kedipan</h3><div class="dots"><i></i><i></i><i></i><i></i><i></i></div><p>Kedip sekali artinya “halo”. Tiga kali cepat artinya “senang ketemu kamu”. Kalau semua titik nyala bareng, berarti mereka lagi nyanyi.</p></div>',
+'<div class="x"><h3>Suhu Lahar</h3><div class="meter"><b style="width:86%"></b></div><div class="mt"><span>Gua es 24°C</span><span>Lembah lava 1.150°C</span></div><p>Drakoni paling suka tidur di batu hangat sekitar 38°C. Kalau mereka sendawa api kecil, artinya udah kenyang.</p></div>',
+'<div class="x"><h3>Ramalan Cuaca Hari Ini</h3><div class="fc"><span><em>90%</em>awan empuk</span><span><em>16.00</em>pelangi muncul</span><span><em>Sore</em>gerimis permen kapas</span></div></div>',
+'<div class="x net"><h3>Jaringan Ingatan</h3><svg viewBox="0 0 300 110"><g><line x1="40" y1="70" x2="110" y2="30"/><line x1="110" y1="30" x2="170" y2="75"/><line x1="170" y1="75" x2="240" y2="35"/><line x1="110" y1="30" x2="240" y2="35"/><line x1="40" y1="70" x2="170" y2="75"/></g><circle cx="40" cy="70" r="9" fill="#f08ae6"/><circle cx="110" cy="30" r="9" fill="#9dffcf"/><circle cx="170" cy="75" r="9" fill="#f08ae6"/><circle cx="240" cy="35" r="9" fill="#9dffcf"/></svg><p>Ingatan paling populer minggu ini: rasanya hujan pertama, bau tanah habis gerimis, dan lagu pengantar tidur dari akar tua.</p></div>',
+'<div class="x"><h3>Mimpi Hari Ini</h3><div class="dream"><q>“Terbang di atas laut yang rasanya kayak cokelat hangat.”</q><q>“Temenan sama bintang yang takut gelap.”</q><q>“Menemukan toko buku di dalam awan.”</q></div></div>'];
+const TX=[
+{g:['#0c5a63','#1fa89a','#0a3f5c'],c:['#8ffff0','#5de0c0','#c7fff6'],n:260,r:[2,12],a:.6},
+{g:['#3a0f0a','#8a2a12','#2a0a08'],c:['#ff7a1a','#ffb347','#1a0505'],n:220,r:[3,16],a:.7,w:1.6},
+{g:['#6f9fe8','#bcd6fa','#7aa6ea'],c:['#ffffff','#e6f0ff'],n:200,r:[6,26],a:.5,w:2.2},
+{g:['#2a0f4a','#6a2a9a','#1d0a38'],c:['#ff7ad9','#9dffcf','#d9a0ff'],n:300,r:[2,9],a:.8},
+{g:['#8a5a12','#e8b84a','#a8741a'],c:['#fff0b0','#c78a20','#ffd86a'],n:240,r:[2,10],a:.5,w:3}];
+const PX=[{c:0x5de0c0,r:1.2,y:.5},{c:0xff7a3a,r:1.3,y:-.6},{c:0x9ec4ff,r:1.45,y:.7},{c:0xe07ad0,r:1.15,y:-.4},{c:0xf0c860,r:1.1,y:.3}];
+function alienArt(i){return '<svg viewBox="0 0 120 120" role="img" aria-label="Ilustrasi makhluk '+PLANETS[i].species+'">'+ART[i]+'</svg>';}
+function updatePlanetProgress(){
+  const count=exploredPlanets.size,pct=count*20;
+  $('planet-progress').textContent=count+' dari 5 planet ditemukan';
+  $('planet-percent').textContent=pct+'%';
+  $('planet-progress-fill').style.width=pct+'%';
+  $('to-mission4').disabled=!(count===5&&$('wrapup').dataset.ack==='1');
+  $('explore-hint').textContent=count===5?'Semua planet berhasil dipetakan! Galaksi menyimpan banyak cerita, ya.':'Masih ada '+(5-count)+' planet yang menyimpan rahasia.';
+}
+const BACKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+function buildPanel(i){
+  const p=PLANETS[i],d=$('pdet');d.dataset.t=i;
+  d.innerHTML='<div class="pd-fx"></div><div class="pd-in"><div class="pd-top"><button class="pd-back" id="fly-back">'+BACKI+'<span>Terbang kembali</span></button></div><div class="pd-head"><div class="pd-art">'+alienArt(i)+'</div><div><h2>'+p.name+'</h2><div class="species">'+p.species+'</div><span class="pd-tag">'+TAGS[i]+'</span></div></div><p>'+p.description+'</p><div class="x hb"><h3>Profil penghuninya</h3><ul><li><b>Sifatnya</b>'+HB[i][0]+'</li><li><b>Hobinya</b>'+HB[i][1]+'</li><li><b>Kebiasaan uniknya</b>'+HB[i][2]+'</li></ul></div>'+EX[i]+'<div class="pd-bottom"><button class="pd-back" id="fly-back2">'+BACKI+'<span>Terbang kembali</span></button></div></div>';
+  $('fly-back').onclick=leave;$('fly-back2').onclick=leave;d.scrollTop=0;
+}
+let T=null,wrapShown=false;
+function wrapUp(){if(exploredPlanets.size===5&&!wrapShown){wrapShown=true;$('wrapup').hidden=false;sfx.win();}}
+$('wu-ok').onclick=()=>{$('wrapup').hidden=true;$('wrapup').dataset.ack='1';updatePlanetProgress();};
+function land(i){
+  const first=!exploredPlanets.has(i);exploredPlanets.add(i);
+  if(T.labels){T.labels[i].classList.add('done');T.labels[i].textContent='✓ '+PLANETS[i].name;}
+  buildPanel(i);$('pdet').classList.add('on');$('space-hint').style.opacity=0;sfx.land(i);
+  if(first)updatePlanetProgress();
+}
+function leave(){
+  if(!T)return;
+  if(T.fb){$('pdet').classList.remove('on');wrapUp();return;}
+  if(T.s!=='landed')return;
+  $('pdet').classList.remove('on');sfx.back();
+  const p=T.pl[T.cur];
+  T.pl.forEach(q=>q.tv=1);
+  T.f=T.cam.position.clone();T.to=T.home.clone();T.fl=p.pos.clone();T.tl=new THREE.Vector3();
+  T.dur=2400;T.t0=performance.now();T.s='leaving';
+}
+function mkTex(c){
+  const k=document.createElement('canvas');k.width=512;k.height=256;const x=k.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,256);c.g.forEach((s,i)=>g.addColorStop(i/(c.g.length-1),s));
+  x.fillStyle=g;x.fillRect(0,0,512,256);
+  for(let i=0;i<c.n;i++){
+    x.globalAlpha=c.a*Math.random();x.fillStyle=c.c[i%c.c.length];
+    const r=c.r[0]+Math.random()*(c.r[1]-c.r[0]),px=Math.random()*512,py=Math.random()*256;
+    for(const ox of[-512,0,512]){x.beginPath();x.ellipse(px+ox,py,r*(c.w||1),r,0,0,6.3);x.fill();}
+  }
+  return new THREE.CanvasTexture(k);
+}
+function init3D(){
+  if(T)return;
+  const box=$('space3d');
+  if(typeof THREE==='undefined'){
+    T={fb:true};const w=document.createElement('div');w.className='fb3d';
+    w.innerHTML='<p class="sub" style="width:100%">Mode 3D butuh internet. Pilih planet di bawah ini:</p>';
+    PLANETS.forEach((p,i)=>{const b=document.createElement('button');b.textContent='Planet 0'+(i+1);b.onclick=()=>land(i);w.appendChild(b);});
+    box.insertBefore(w,$('pdet'));return;
+  }
+  const cv=$('c3d'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,200),home=new THREE.Vector3(0,1.4,15);
+  cam.position.copy(home);
+  sc.add(new THREE.AmbientLight(0x8899bb,.75));
+  const sun=new THREE.DirectionalLight(0xffffff,1.15);sun.position.set(6,4,8);sc.add(sun);
+  const sp=new Float32Array(1200);
+  for(let i=0;i<1200;i+=3){const v=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(40+Math.random()*30);sp[i]=v.x;sp[i+1]=v.y;sp[i+2]=v.z;}
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+  sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.4})));
+  const grp=new THREE.Group();sc.add(grp);
+  const bumps=(m,geo,mat,n,r)=>{for(let k=0;k<n;k++){const v=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize(),b=new THREE.Mesh(geo,mat);b.position.copy(v.clone().multiplyScalar(r));b.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v);m.add(b);}};
+  const pl=PX.map((o,i)=>{
+    const a=i/5*Math.PI*2,h=new THREE.Group();h.position.set(Math.sin(a)*7,o.y,Math.cos(a)*7);
+    const m=new THREE.Mesh(new THREE.SphereGeometry(o.r,48,32),new THREE.MeshStandardMaterial({map:mkTex(TX[i]),roughness:.85,emissive:new THREE.Color(o.c).multiplyScalar(.12)}));
+    h.add(m);
+    h.add(new THREE.Mesh(new THREE.SphereGeometry(o.r*1.13,32,24),new THREE.MeshBasicMaterial({color:o.c,transparent:true,opacity:.2,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false})));
+    if(i===0)bumps(m,new THREE.ConeGeometry(.07,.38,4),new THREE.MeshStandardMaterial({color:0x9ffff0,emissive:0x2bd4c0,emissiveIntensity:.8}),22,o.r);
+    if(i===1)bumps(m,new THREE.ConeGeometry(.2,.3,10),new THREE.MeshStandardMaterial({color:0x3a1a12,emissive:0xff4a10,emissiveIntensity:.5}),9,o.r);
+    if(i===2)bumps(m,new THREE.SphereGeometry(.2,12,10),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.85}),16,o.r*1.02);
+    if(i===3)bumps(m,new THREE.SphereGeometry(.15,14,10),new THREE.MeshStandardMaterial({color:0xff7ad9,emissive:0xd040c0,emissiveIntensity:.7}),18,o.r);
+    if(i===4){const rg=new THREE.Mesh(new THREE.RingGeometry(o.r*1.45,o.r*2.2,80),new THREE.MeshBasicMaterial({color:0xf0cf80,side:THREE.DoubleSide,transparent:true,opacity:.65}));rg.rotation.x=Math.PI/2.3;h.add(rg);}
+    grp.add(h);
+    return{h,m,r:o.r,vis:1,tv:1,pos:new THREE.Vector3()};
+  });
+  const labels=PLANETS.map((p,i)=>{const l=document.createElement('div');l.className='pl-label';l.textContent='Planet 0'+(i+1)+' ?';box.insertBefore(l,$('pdet'));return l;});
+  T={cam,home,pl,labels,s:'orbit',cur:-1};
+  const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),warp=$('warp'),tmp=new THREE.Vector3(),look=new THREE.Vector3();
+  let dn=false,moved=0,lx=0,ly=0,vy=.0012,hover=-1,w0=0,h0=0;
+  const pick=e=>{const b=cv.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(mv,cam);const hit=ray.intersectObjects(pl.map(p=>p.m),false)[0];return hit?pl.findIndex(p=>p.m===hit.object):-1;};
+  function fly(i){
+    T.s='flying';T.cur=i;
+    pl[i].h.getWorldPosition(pl[i].pos);const p=pl[i].pos;
+    pl.forEach((q,j)=>{q.tv=j===i?1:0;});
+    T.f=cam.position.clone();T.fl=new THREE.Vector3();T.tl=p.clone();
+    T.to=p.clone().add(cam.position.clone().sub(p).normalize().multiplyScalar(pl[i].r*1.9));
+    T.dur=3300;T.t0=performance.now();sfx.warp();$('space-hint').style.opacity=0;
+  }
+  box.addEventListener('pointerdown',e=>{if(T.s!=='orbit'||e.target!==cv)return;dn=true;moved=0;lx=e.clientX;ly=e.clientY;box.setPointerCapture(e.pointerId);box.classList.add('drag');});
+  box.addEventListener('pointermove',e=>{
+    if(dn){const dx=e.clientX-lx,dy=e.clientY-ly;moved+=Math.abs(dx)+Math.abs(dy);grp.rotation.y+=dx*.008;vy=dx*.008;grp.rotation.x=Math.max(-.4,Math.min(.4,grp.rotation.x+dy*.004));lx=e.clientX;ly=e.clientY;}
+    else if(e.pointerType==='mouse'&&T.s==='orbit'){hover=pick(e);box.style.cursor=hover>=0?'pointer':'grab';}
+  });
+  const up=e=>{if(!dn)return;dn=false;box.classList.remove('drag');if(moved<8&&T.s==='orbit'){const i=pick(e);if(i>=0)fly(i);}};
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',()=>{dn=false;box.classList.remove('drag');});
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  let last=0;
+  (function loop(now){
+    requestAnimationFrame(loop);
+    if(!$('g3').classList.contains('on'))return;
+    const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    const w=box.clientWidth,h=box.clientHeight,nar=w<560;
+    home.set(0,nar?3.6:1.4,nar?19:15);
+    if(w!==w0||h!==h0){w0=w;h0=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+    pl.forEach((p,i)=>{
+      p.m.rotation.y+=dt*(.25+i*.06);
+      p.vis+=(p.tv-p.vis)*Math.min(1,dt*6);
+      p.h.visible=p.vis>.02;p.h.scale.setScalar(Math.max(.001,p.vis)*(hover===i&&T.s==='orbit'?1.08:1));
+    });
+    if(T.s==='orbit'){
+      if(!dn){grp.rotation.y+=vy*dt*60;vy+=(.0012-vy)*.02;}
+      cam.position.copy(home);cam.lookAt(0,0,0);
+    }else if(T.s==='flying'||T.s==='leaving'){
+      const t=Math.min(1,(now-T.t0)/T.dur),e=ease(t),sn=Math.sin(Math.PI*t),fl=T.s==='flying';
+      cam.position.lerpVectors(T.f,T.to,e);cam.position.y+=sn*1.1;
+      look.lerpVectors(T.fl,T.tl,e);cam.lookAt(look);cam.rotateZ(Math.sin(t*6.283)*.06*(fl?1:-1));
+      if(fl&&t>.8)cam.position.x+=(Math.random()-.5)*.08*(t-.8)*5;
+      cam.fov=50+26*sn;cam.updateProjectionMatrix();warp.style.opacity=(sn*.9).toFixed(2);
+      if(t>=1){
+        warp.style.opacity=0;cam.fov=50;cam.updateProjectionMatrix();
+        if(fl){T.s='landed';land(T.cur);}
+        else{T.s='orbit';T.cur=-1;$('space-hint').style.opacity=1;wrapUp();}
+      }
+    }
+    labels.forEach((l,i)=>{
+      if(T.s!=='orbit'){l.style.opacity=0;return;}
+      pl[i].h.getWorldPosition(tmp);tmp.y-=pl[i].r*1.3;tmp.project(cam);
+      l.style.opacity=(tmp.z<1?1:0)*(nar?Math.max(0,Math.min(1,(21.5-cam.position.distanceTo(tmp))/2.5)):1);
+      l.style.transform='translate('+((tmp.x*.5+.5)*w)+'px,'+((-tmp.y*.5+.5)*h)+'px) translate(-50%,0)';
+    });
+    R.render(sc,cam);
+  })(0);
+}
+$('to-mission4').onclick=()=>{if(exploredPlanets.size===5)show('g4');};
+// ---- Misi 3: tahan untuk meluncur ----
+
+let hp = 0, holdT = null;
+let launched = false;
+
+const hb = $('hold');
+const scene = $('launch-scene');
+
+const msgs = [
+  'Mengaktifkan mesin roket...',
+  'Mesin mulai memanas!',
+  'Hampir mencapai tenaga maksimum!! '
+];
+
+function stopHold() {
+  clearInterval(holdT);
+  holdT = null;
+}
+
+function step() {
+  hp = Math.min(100, hp + 1.7);
+
+  $('fill').style.width = hp + '%';
+  $('hold-hint').textContent =
+    msgs[Math.min(2, Math.floor(hp / 34))];
+
+  if (hp >= 100) {
+    stopHold();
+    launched = true;
+
+    scene.classList.remove('launching');
+    scene.classList.add('launched');
+
+    $('hold-hint').textContent = '3... 2... 1... Meluncur!';
+
+    hb.textContent = 'ROKET MELUNCUR!';
+
+    launchWarp();
+  }
+}
+
+// ---- Efek kedatangan di planet Mendarat ----
+
+function landingFX() {
+  const screen = $('g5');
+
+  // Bersihkan efek sebelumnya
+  screen.querySelectorAll('.landing-spark').forEach(e => e.remove());
+
+  const symbols = ['✦', '✧', '♡', '✨', '⋆', '♥'];
+  const colors = [
+    '#e5d2a8',
+    '#a9d3d0',
+    '#c4b8e2',
+    '#e8b9c8'
+  ];
+
+  // Membuat kilauan kecil di sekitar layar
+  for (let i = 0; i < 28; i++) {
+    const spark = document.createElement('span');
+
+    spark.className = 'landing-spark';
+    spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    spark.style.setProperty('--spark-x', Math.random() * 95 + '%');
+    spark.style.setProperty('--spark-y', Math.random() * 90 + '%');
+    spark.style.setProperty('--spark-color', colors[i % colors.length]);
+    spark.style.setProperty('--spark-size', (12 + Math.random() * 15) + 'px');
+    spark.style.setProperty('--spark-delay', (Math.random() * .9) + 's');
+
+    screen.appendChild(spark);
+
+    setTimeout(() => spark.remove(), 4000);
+  }
+}
+
+
+hb.addEventListener('pointerdown', e => {
+  e.preventDefault();
+
+  if (launched || holdT) return;
+
+  scene.classList.add('launching');
+  $('hold-hint').textContent = msgs[0];
+
+  holdT = setInterval(step, 50);
+});
+
+['pointerup', 'pointerleave', 'pointercancel'].forEach(t => {
+  hb.addEventListener(t, () => {
+    if (holdT && hp < 100) {
+      stopHold();
+
+      hp = 0;
+      $('fill').style.width = '0';
+
+      scene.classList.remove('launching');
+
+      $('hold-hint').textContent =
+        'Yah, tenaga roketnya habis. Coba tahan lagi, ya!';
+    }
+  });
+});
+
+hb.addEventListener('contextmenu', e => e.preventDefault());
+
+
+// ---- Tombol "Belum dulu": menghindar terus, tidak bisa dipencet ----
+const no = $('no'), yes = $('yes');
+const hints = ['Eh, tombolnya kabur.', 'Hampir kena, tapi lolos.', 'Lincah banget ya dia.', 'Coba lagi, siapa tau berhasil.', 'Gigih juga kamu.', 'Tombol "Ambil lencananya" dari tadi nungguin lho.'];
+let tries = 0, lastDodge = 0, ph = null;
+function dodge(x, y) {
+  const now = Date.now(); if (now - lastDodge < 260) return; lastDodge = now; tries++;
+  const k = Math.min(tries, 5);
+  yes.style.fontSize = (1.05 + k * 0.025) + 'rem';
+  yes.style.padding = (13 + k) + 'px ' + (26 + k * 2) + 'px';
+  const box = $('btns'), r = no.getBoundingClientRect(), w = r.width, h = r.height;
+  if (!no.classList.contains('dodging')) { ph = document.createElement('span'); ph.style.cssText = 'flex:0 0 auto;visibility:hidden;width:' + w + 'px;height:' + h + 'px'; no.parentNode.insertBefore(ph, no); const b0 = box.getBoundingClientRect(); no.style.left = (r.left - b0.left) + 'px'; no.style.top = (r.top - b0.top) + 'px'; no.classList.add('dodging'); no.getBoundingClientRect(); }
+  const br = box.getBoundingClientRect(), yr = yes.getBoundingClientRect(), sr = $('s2').getBoundingClientRect();
+  const obs = [...document.querySelectorAll('#s2 h1,#s2 p,#s2 .tag,#s2 .meme')].map(e => e.getBoundingClientRect());
+  // kandidat posisi: di ruang kosong tepat di bawah tombol Boleh, atau di sisinya kalau muat
+  const mx0 = sr.left + 10, mx1 = sr.right - w - 10, C = [];
+  const bx0 = Math.max(mx0, yr.left - 30), bx1 = Math.max(bx0, Math.min(mx1, yr.right + 30 - w)), by0 = yr.bottom + 10, by1 = Math.max(by0, br.bottom - h);
+  for (let i = 0; i < 24; i++) C.push([bx0 + Math.random() * (bx1 - bx0), by0 + Math.random() * (by1 - by0)]);
+  if (ph) { const pr = ph.getBoundingClientRect(); C.push([pr.left, pr.top], [pr.left, pr.top]); }
+  if (yr.left - w - 10 >= mx0) for (let i = 0; i < 6; i++) C.push([yr.left - w - 10 - Math.random() * 10, yr.top + Math.random() * Math.max(0, yr.height - h)]);
+  if (yr.right + 10 <= mx1) for (let i = 0; i < 6; i++) C.push([yr.right + 10 + Math.random() * 10, yr.top + Math.random() * Math.max(0, yr.height - h)]);
+  let best = null, bd = -1e9;
+  for (const [nx, ny] of C) {
+    if (nx < yr.right + 5 && nx + w > yr.left - 5 && ny < yr.bottom + 5 && ny + h > yr.top - 5) continue;
+    const ar = obs.reduce((t, o) => t + Math.max(0, Math.min(nx + w, o.right) - Math.max(nx, o.left)) * Math.max(0, Math.min(ny + h, o.bottom) - Math.max(ny, o.top)), 0);
+    const sc = Math.hypot(nx + w / 2 - x, ny + h / 2 - y) - ar * .5;
+    if (sc > bd) { bd = sc; best = [nx, ny]; }
+  }
+  if (!best) best = [bx0, by0];
+  no.style.left = (best[0] - br.left) + 'px'; no.style.top = (best[1] - br.top) + 'px';
+  $('hint').textContent = hints[(tries - 1) % hints.length];
+  setTimeout(() => { const a = no.getBoundingClientRect(), c = yes.getBoundingClientRect(); if (tries < 60 && a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top) { lastDodge = 0; dodge(x, y); } }, 430);
+}
+const nearNo = (e, pad) => { const r = no.getBoundingClientRect(); return e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad; };
+addEventListener('pointermove', e => { if ($('s2').classList.contains('on') && e.pointerType === 'mouse' && nearNo(e, 55)) dodge(e.clientX, e.clientY); });
+addEventListener('pointerdown', e => { if ($('s2').classList.contains('on') && nearNo(e, 45)) dodge(e.clientX, e.clientY); }, true);
+no.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const r = no.getBoundingClientRect(); dodge(r.left, r.top); } });
+no.addEventListener('click', e => e.preventDefault());
+yes.onclick = () => show('s3');
+
+// ---- Jawaban beneran ----
+function hearts() {
+  for (let i = 0; i < 16; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = ['✦','·','✧','◦'][i % 4];
+    h.style.left = Math.random() * 95 + 'vw';
+    h.style.animationDelay = Math.random() * 1.5 + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }
+}
+$('ok').onclick = () => { $('badge').textContent = lastTitle || 'Penjelajah Galaksi'; show('s4y'); hearts(); };
+$('belum').onclick = () => show('s4n');
+$('again').onclick = $('again2').onclick = () => location.reload();
+
+// ---- Langit berbintang ----
+const cv = $('sky'), cx = cv.getContext('2d');
+let W, H, stars = [], shoot = null;
+function size() {
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.width = innerWidth * d; H = cv.height = innerHeight * d;
+  stars = Array.from({length: 130}, () => ({x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 1.4 + .4) * d, p: Math.random() * 6.28, s: Math.random() * .03 + .01}));
+}
+addEventListener('resize', size); size();
+function frame() {
+  cx.clearRect(0, 0, W, H);
+  for (const s of stars) {
+    s.p += s.s;
+    cx.globalAlpha = .45 + .55 * Math.abs(Math.sin(s.p));
+    cx.fillStyle = '#fff';
+    cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.28); cx.fill();
+  }
+  if (!shoot && Math.random() < (document.body.classList.contains("dream") ? .012 : .004)) shoot = {x: Math.random() * W * .8, y: Math.random() * H * .4, l: 0};
+  if (shoot) {
+    shoot.x += 14; shoot.y += 7; shoot.l++;
+    cx.globalAlpha = Math.max(0, 1 - shoot.l / 40);
+    cx.strokeStyle = '#bfe9ff'; cx.lineWidth = 2;
+    cx.beginPath(); cx.moveTo(shoot.x, shoot.y); cx.lineTo(shoot.x - 70, shoot.y - 35); cx.stroke();
+    if (shoot.l > 40) shoot = null;
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+// ---- Efek suara (WebAudio, tanpa file eksternal) ----
+const sfx=(()=>{
+  let ac,mg,nb,on=true;
+  const ctx=()=>{
+    if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
+      ac=new A();mg=ac.createGain();mg.gain.value=.55;mg.connect(ac.destination);
+      nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+    if(ac.state==='suspended')ac.resume();return ac;
+  };
+  const tone=(f,d,ty='sine',v=.18,to=0,at=0)=>{
+    const c=on&&ctx();if(!c)return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();
+    o.type=ty;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.03,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05);
+  };
+  const nz=(d,f,v=.2,to=0,at=0,q=1,ty='bandpass')=>{
+    const c=on&&ctx();if(!c)return;const t=c.currentTime+at,s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();
+    s.buffer=nb;fl.type=ty;fl.Q.value=q;fl.frequency.setValueAtTime(f,t);if(to)fl.frequency.exponentialRampToValueAtTime(to,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.3);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    s.connect(fl);fl.connect(g);g.connect(mg);s.start(t);s.stop(t+d+.05);
+  };
+  const arp=(n,ty,step,d,v)=>n.forEach((f,i)=>tone(f,d,ty,v,0,i*step));
+  const lands=[
+    ()=>{arp([1047,1319,1568,2093,1568],'sine',.09,.5,.09);nz(.9,6000,.05,3000)},
+    ()=>{nz(1.2,180,.35,90,0,.6,'lowpass');tone(60,1,'square',.1,40);for(let k=0;k<6;k++)nz(.05,3000,.1,0,.1+k*.15)},
+    ()=>{nz(1.6,900,.1,2500,0,.5);arp([659,784,988,1319],'triangle',.18,.7,.07)},
+    ()=>[220,330,277,415].forEach((f,k)=>tone(f,.25,'sine',.14,f*1.6,k*.12)),
+    ()=>arp([523,587,659,784,880,1047],'triangle',.1,.9,.1)];
+  return{
+    unlock:ctx,
+    get on(){return on},
+    set on(v){on=v;if(mg)mg.gain.value=v?.55:0},
+    click:()=>tone(620,.07,'triangle',.1,900),
+    star:()=>{tone(880,.14,'sine',.16,1760);tone(1320,.16,'sine',.1,0,.07)},
+    pop:()=>tone(420,.18,'sine',.18,110),
+    whoosh:()=>nz(.35,1500,.1,300),
+    start:()=>arp([392,523,659,784],'triangle',.09,.18,.12),
+    warp:()=>{nz(3,250,.22,3500,0,.8);tone(70,3,'sawtooth',.07,420)},
+    back:()=>{nz(2.2,3000,.18,250,0,.8);tone(380,2.2,'sawtooth',.05,60)},
+    land:i=>lands[i](),
+    engine:()=>{
+      const c=on&&ctx();if(!c)return null;
+      const o=c.createOscillator(),g=c.createGain(),s=c.createBufferSource(),f=c.createBiquadFilter();
+      o.type='sawtooth';o.frequency.value=48;s.buffer=nb;s.loop=true;f.type='lowpass';f.frequency.value=260;
+      g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.2);
+      o.connect(g);s.connect(f);f.connect(g);g.connect(mg);o.start();s.start();
+      return{up:p=>{const t=c.currentTime;o.frequency.setTargetAtTime(48+p*1.6,t,.05);f.frequency.setTargetAtTime(260+p*22,t,.05)},
+        stop:()=>{const t=c.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(.0001,t,.08);o.stop(t+.4);s.stop(t+.4)}};
+    },
+    launch:()=>{nz(2.4,400,.38,5000,0,.7);tone(110,2.4,'sawtooth',.14,700);tone(55,1.2,'square',.1,30)},
+    fail:()=>tone(300,.35,'sawtooth',.1,70),
+    sparkle:()=>arp([784,988,1175,1568,1976],'sine',.08,.35,.1),
+    landing:()=>{nz(1,2200,.24,180,0,.7,'lowpass');tone(140,1,'sawtooth',.06,50);tone(85,.4,'sine',.32,35,.95);nz(.28,320,.22,80,.95,.8,'lowpass');tone(70,.25,'sine',.16,40,1.3);[784,988,1175,1568,1976].forEach((f,i)=>tone(f,.4,'sine',.1,0,1.5+i*.09))},
+    win:()=>arp([523,659,784,1047,1319],'triangle',.1,.3,.14),
+    yes:()=>{arp([523,659,784,1047],'triangle',.12,.4,.15);arp([1568,2093],'sine',.2,.5,.08)},
+    sad:()=>{tone(392,.5,'sine',.12,330);tone(294,.7,'sine',.12,247,.35)}
+  };
+})();
+// pemasangan suara ke elemen yang sudah ada (tanpa mengubah kode misi lain)
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest&&e.target.closest('button,.btn');
+  if(!b||b.disabled||b.id==='hold'||b.id==='no')return;
+  b.classList.contains('star')?sfx.star():sfx.click();
+},true);
+document.addEventListener('click',()=>sfx.unlock());
+$('no').addEventListener('pointerdown',()=>sfx.pop());
+$('no').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')sfx.pop();});
+$('sfx-toggle').onclick=function(){sfx.on=!sfx.on;this.textContent=sfx.on?'🔊':'🔇';if(window.bgmMute)bgmMute(!sfx.on);};
+new MutationObserver(ms=>{
+  const seen=new Set();
+  ms.forEach(m=>{
+    const t=m.target;
+    if(!t.classList.contains('screen')||!t.classList.contains('on')||(m.oldValue||'').split(' ').includes('on')||seen.has(t.id))return;
+    seen.add(t.id);
+    const f={g1:sfx.start,g2:sfx.whoosh,g3:()=>{init3D();sfx.whoosh();},g4:sfx.whoosh,g5:sfx.landing,s2:sfx.whoosh,s3:sfx.whoosh,s4y:sfx.yes,s4n:sfx.sad}[t.id];
+    if(f)f();
+  });
+}).observe($('app'),{attributes:true,attributeFilter:['class'],subtree:true,attributeOldValue:true});
+// roket Misi 4: mesin menderu saat ditahan, lalu meluncur
+let eng=null,engT=null;
+const killEng=()=>{clearInterval(engT);if(eng){eng.stop();eng=null;}};
+$('hold').addEventListener('pointerdown',()=>{
+  if(launched||eng)return;eng=sfx.engine();if(!eng)return;
+  engT=setInterval(()=>{if(!eng)return;eng.up(hp);if(launched){killEng();sfx.launch();}},60);
+});
+['pointerup','pointerleave','pointercancel'].forEach(t=>$('hold').addEventListener(t,()=>{if(eng&&!launched){killEng();sfx.fail();}}));
+
+// ===== REVISI: musik penutup + efek bagian akhir =====
+const LAUFEY_MULAI = 4;   // detik mulai "From the Start" (geser kalau mau pas di lirik "Oh how I wish...")
+const LAUFEY_VOL = .25;   // volume lagu Laufey: 25% dari audio asli (0 sampai 1)
+const MARIAS_VOL = .85;   // volume lagu No One Noticed
+const MARIAS_MULAI = 0;   // detik mulai "No One Noticed"
+const mL = $('mLove'), mM = $('mSad'), mP = $('mPool'); let fadeT = null;
+// HP (terutama iPhone) mengabaikan audio.volume sehingga fade-out "In the Pool" tidak pernah selesai dan lagunya tabrakan.
+// Solusi: di perangkat seperti itu, volume diatur lewat GainNode WebAudio, dan fade memakai level buatan sendiri.
+const songVolOK = (() => { try { const t = new Audio(); t.volume = .5; return t.volume === .5; } catch (e) { return true; } })();
+let songCtx = null; const songGain = new Map();
+function songNode(a) {
+  if (songVolOK) return null;
+  if (!songCtx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; songCtx = new A(); }
+  if (!songGain.has(a)) {
+    try { const s = songCtx.createMediaElementSource(a), g = songCtx.createGain(); g.gain.value = 0; s.connect(g); g.connect(songCtx.destination); songGain.set(a, g); }
+    catch (e) { songGain.set(a, null); }
+  }
+  if (songCtx.state === 'suspended') songCtx.resume();
+  return songGain.get(a);
+}
+function setSongVol(a, v) { const g = songNode(a); if (g) g.gain.value = v; else a.volume = v; }
+function bgm(a, start, vol) {
+  [mL, mM].forEach(x => x !== a && x.pause()); poolStop(); clearInterval(fadeT);
+  a.muted = !sfx.on; setSongVol(a, 0);
+  const seek = () => { try { a.currentTime = start; } catch (e) {} };
+  if (a.readyState >= 1) seek(); else a.addEventListener('loadedmetadata', seek, {once: true});
+  const p = a.play(); if (p && p.catch) p.catch(() => {});
+  let v = 0; fadeT = setInterval(() => { v = Math.min(vol, v + .03); setSongVol(a, v); if (v >= vol) clearInterval(fadeT); }, 100);
+}
+window.bgmMute = m => { mL.muted = m; mM.muted = m; mP.muted = m; ambient.mute(m); };
+$('ok').addEventListener('click', () => bgm(mL, LAUFEY_MULAI, LAUFEY_VOL));
+$('belum').addEventListener('click', () => bgm(mM, MARIAS_MULAI, MARIAS_VOL));
+
+const FXC = ['#e9d9b0', '#a9d3d0', '#c4b8e2', '#e8b9c8'];
+function fxBurst(el, n, o = {}) {
+  if (!el) return; const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span'), a = Math.random() * 6.283, d = (o.d || 90) * (.5 + Math.random());
+    s.className = 'fx'; s.textContent = ['✦', '✧', '·', '✦'][i % 4];
+    s.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;color:' + FXC[i % 4] + ';font-size:' + (10 + Math.random() * 12) + 'px;--dx:' + Math.cos(a) * d + 'px;--dy:' + (Math.sin(a) * d - 30) + 'px;animation-duration:' + (1.3 + Math.random() * .7) + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 2400);
+  }
+}
+function fxDrift(n, dir, cols, ch) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span'); s.className = 'fx-d'; s.textContent = ch[i % ch.length];
+    s.style.cssText = 'left:' + Math.random() * 96 + 'vw;' + (dir > 0 ? 'top:-30px' : 'bottom:-30px') + ';color:' + cols[i % cols.length] + ';font-size:' + (10 + Math.random() * 14) + 'px;--y:' + dir * 112 + 'vh;--sw:' + (Math.random() * 40 - 20) + 'px;animation-duration:' + (5 + Math.random() * 4) + 's;animation-delay:' + Math.random() * 2.5 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 12000);
+  }
+}
+function fxRings(el) {
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 3; i++) { const g = document.createElement('div'); g.className = 'ring'; g.style.left = r.left + r.width / 2 + 'px'; g.style.top = r.top + r.height / 2 + 'px'; g.style.animationDelay = i * .55 + 's'; document.body.appendChild(g); setTimeout(() => g.remove(), 4500); }
+}
+$('next1').addEventListener('click', () => fxBurst($('next1'), 10, {d: 70}));
+yes.addEventListener('click', () => fxBurst(yes, 16, {d: 80}));
+$('ok').addEventListener('click', () => fxBurst($('ok'), 26, {d: 110}));
+new MutationObserver(ms => ms.forEach(m => {
+  const t = m.target;
+  if (!t.classList.contains('screen') || !t.classList.contains('on') || (m.oldValue || '').split(' ').includes('on')) return;
+  document.body.classList.toggle('sad', t.id === 's4n');
+  const f = {
+    g5: () => setTimeout(() => { fxBurst(document.querySelector('#g5 h1'), 22, {d: 140}); fxDrift(18, -1, FXC, ['✦', '·', '✧']); }, 500),
+    s2: () => setTimeout(() => fxBurst(document.querySelector('#s2 h1'), 14, {d: 120}), 350),
+    s3: () => fxDrift(12, -1, FXC, ['✦', '·', '✧']),
+    s4y: () => setTimeout(() => { const im = document.querySelector('#s4y .meme'); fxBurst(im, 40, {d: 170}); fxRings(im); fxDrift(26, -1, FXC, ['✦', '·', '✧', '◦']); fxHeart(); }, 300),
+    s4n: () => { fxDrift(24, 1, ['#8fa6c4', '#a9b6cf', '#7f93b3'], ['·', '✦', '·']); if (!$('moon')) { const m = document.createElement('div'); m.id = 'moon'; document.body.appendChild(m); } }
+  }[t.id];
+  if (f) f();
+})).observe($('app'), {attributes: true, attributeFilter: ['class'], subtree: true, attributeOldValue: true});
+
+// ===== REVISI 2: suasana dreamy =====
+(function () {
+  const d = $('dream');
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('i'), z = 18 + Math.random() * 70; b.className = 'bk';
+    b.style.cssText = 'width:' + z + 'px;height:' + z + 'px;left:' + Math.random() * 100 + '%;--bx:' + (Math.random() * 80 - 40) + 'px;animation-duration:' + (16 + Math.random() * 16) + 's;animation-delay:-' + Math.random() * 20 + 's;filter:blur(' + (z > 60 ? 3 : 1) + 'px)';
+    d.appendChild(b);
+  }
+  setInterval(() => {
+    const c = document.body.classList; if (document.hidden || !c.contains('dream')) return;
+    c.contains('sad') ? fxDrift(1, 1, ['#8fa6c4', '#a9b6cf'], ['·', '✦']) : fxDrift(2, -1, ['#ffe3a8', '#ffd0ec', '#d9ccff', '#c6ecff'], ['✦', '·', '✧', '◦']);
+  }, 1700);
+})();
+function fxHeart() {
+  if ($('consl')) return;
+  const P = [[100,160],[60,125],[30,92],[28,55],[50,30],[78,34],[100,58],[122,34],[150,30],[172,55],[170,92],[140,125],[100,160]];
+  const c = document.createElement('div'); c.id = 'consl';
+  c.innerHTML = '<svg viewBox="0 0 200 180"><path pathLength="1" d="' + P.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join('') + '"/>' + P.slice(0, 12).map((p, i) => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.6" style="animation-delay:' + i * .18 + 's"/>').join('') + '</svg>';
+  document.body.appendChild(c);
+}
+
+// ===== REVISI 5: suasana luar angkasa (Misi 1-4) + lagu "In the Pool" setelah Misi 4 =====
+const AMBIENT_VOL = .6;   // kekerasan suasana luar angkasa Misi 1-4 (0 sampai 1). Makin kecil makin hening
+const POOL_VOL = .2;      // volume lagu "In the Pool": 20%
+const ambient = (() => {  // bukan musik: gemuruh hampa + dengung dalam + hembusan tipis, dibuat langsung dengan WebAudio
+  let ac, mst, running = false, muted = false, offT = null;
+  const level = () => muted ? 0 : AMBIENT_VOL;
+  const noise = type => {
+    const sr = ac.sampleRate, len = sr * 8, X = sr, buf = ac.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) {
+      const raw = new Float32Array(len + X); let last = 0;
+      for (let i = 0; i < raw.length; i++) {
+        const w = Math.random() * 2 - 1;
+        if (type === 'brown') { last = (last + .02 * w) / 1.02; raw[i] = last * 3.5; } else raw[i] = w;
+      }
+      const d = buf.getChannelData(c);
+      for (let i = 0; i < len; i++) {   // ujung disambung halus ke awal agar tidak ada bunyi "tik" saat berulang
+        if (i < X) { const q = i / X * Math.PI / 2; d[i] = raw[i] * Math.sin(q) + raw[len + i] * Math.cos(q); } else d[i] = raw[i];
+      }
+    }
+    return buf;
+  };
+  const lfo = (f, depth, param) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = depth; o.connect(g); g.connect(param); o.start(); };
+  const layer = (buf, type, freq, q, gain) => {
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = buf; s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = gain;
+    s.connect(f); f.connect(g); s.start(); return {f, g};
+  };
+  function build() {
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return false;
+    ac = new A(); mst = ac.createGain(); mst.gain.value = 0; mst.connect(ac.destination);
+    const rum = layer(noise('brown'), 'lowpass', 220, .5, .5);          // gemuruh hampa yang dalam
+    lfo(.045, 90, rum.f.frequency); rum.g.connect(mst);
+    const dr = ac.createGain(); dr.gain.value = .09; dr.connect(mst);   // dengung rendah yang berdenyut sangat pelan
+    lfo(.06, .035, dr.gain);
+    [[55.1, .8], [110, 1], [110.35, .9], [165.2, .5], [220.6, .18]].forEach(([f, v]) => {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(dr); o.start();
+    });
+    const air = layer(noise('white'), 'bandpass', 1700, .8, .05);       // hembusan tipis dari jauh
+    lfo(.031, 650, air.f.frequency); lfo(.07, .025, air.g.gain);
+    if (ac.createStereoPanner) { const p = ac.createStereoPanner(); lfo(.05, .7, p.pan); air.g.connect(p); p.connect(mst); } else air.g.connect(mst);
+    return true;
+  }
+  const ramp = (v, tc) => { const t = ac.currentTime; mst.gain.cancelScheduledValues(t); mst.gain.setTargetAtTime(v, t, tc); };
+  return {
+    start() { if (running) return; clearTimeout(offT); if (!ac && !build()) return; running = true; if (ac.state === 'suspended') ac.resume(); ramp(level(), 1.4); },
+    stop() { if (!running) return; running = false; ramp(0, .6); offT = setTimeout(() => { if (!running && ac.state === 'running') ac.suspend(); }, 3500); },
+    mute(m) { muted = m; if (ac && running) ramp(level(), .15); },
+    unlock() { if (ac && running && ac.state === 'suspended') ac.resume(); }
+  };
+})();
+
+// lagu "In the Pool": mulai setelah Misi 4, berhenti saat lagu pilihan di akhir muncul
+let poolT = null, poolWant = false, poolLvl = 0;
+function poolStart() {
+  poolWant = true; clearInterval(poolT);
+  mP.muted = !sfx.on; mP.loop = true; poolLvl = 0; setSongVol(mP, 0);
+  try { mP.currentTime = 0; } catch (e) {}
+  const p = mP.play(); if (p && p.then) p.then(() => { if (!poolWant) mP.pause(); }).catch(() => {});
+  poolT = setInterval(() => { poolLvl = Math.min(POOL_VOL, poolLvl + .01); setSongVol(mP, poolLvl); if (poolLvl >= POOL_VOL) clearInterval(poolT); }, 100);
+}
+function poolStop() {
+  if (!poolWant) return; poolWant = false; clearInterval(poolT);
+  poolT = setInterval(() => {
+    poolLvl = Math.max(0, poolLvl - .02); setSongVol(mP, poolLvl);
+    if (poolLvl <= 0) { clearInterval(poolT); mP.pause(); try { mP.currentTime = 0; } catch (e) {} }
+  }, 60);
+  setTimeout(() => { if (!poolWant) { clearInterval(poolT); mP.pause(); } }, 2500);   // jaring pengaman: pasti berhenti
+}
+// buka kunci audio di HP pada sentuhan pertama (tombol Launch Mission)
+$('start').addEventListener('click', () => { [mP, mL, mM].forEach(a => songNode(a)); });
+$('start').addEventListener('click', () => ambient.start());
+const poolRetry = () => {   // cadangan: kalau HP menolak putar otomatis, lagu menyala pada sentuhan berikutnya
+  ambient.unlock(); if (songCtx && songCtx.state === 'suspended') songCtx.resume();
+  if (poolWant && mP.paused) { const p = mP.play(); if (p && p.catch) p.catch(() => {}); }
+};
+['click', 'pointerup', 'touchend'].forEach(t => document.addEventListener(t, poolRetry));
+new MutationObserver(ms => ms.forEach(m => {
+  const t = m.target;
+  if (!t.classList.contains('screen') || !t.classList.contains('on') || (m.oldValue || '').split(' ').includes('on')) return;
+  if (['g1', 'g2', 'g3', 'g4'].includes(t.id)) ambient.start();
+  else if (t.id === 'g5') { ambient.stop(); if (!poolWant) poolStart(); }
+})).observe($('app'), {attributes: true, attributeFilter: ['class'], subtree: true, attributeOldValue: true});
+
+// "In the Pool" mulai setelah Misi 4 benar-benar selesai: begitu tiba di layar Mendarat (setelah roket meluncur dan lompatan hiperspace)
+let poolPrimed = false;
+function primePool() {   // HP: "buka kunci" lagu saat ada sentuhan (tanpa suara), supaya nanti bisa diputar otomatis di layar Mendarat
+  if (poolPrimed) return; poolPrimed = true; mP.muted = true;
+  const p = mP.play(), done = () => { if (!poolWant) { mP.pause(); try { mP.currentTime = 0; } catch (e) {} } mP.muted = !sfx.on; };
+  if (p && p.then) p.then(done).catch(() => { poolPrimed = false; mP.muted = !sfx.on; }); else done();
+}
+$('start').addEventListener('click', primePool);
+$('hold').addEventListener('pointerdown', primePool);
+
+// ===== REVISI 8: properti dreamy di sekitar kartu + bintang jatuh =====
+(function () {
+  const st = '<svg viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z" fill="CLR"/></svg>';
+  const sv = c => st.replace('CLR', c);
+  const cloud = (c, o) => '<svg viewBox="0 0 62 44"><path d="M14 36C6 36 4 26 12 24C13 14 27 12 31 20C36 14 48 18 46 28C54 28 55 38 46 38Z" fill="' + c + '" fill-opacity="' + o + '"/></svg>';
+  const J = '<i class="dp pj pj1"><svg viewBox="0 0 80 60"><g transform="rotate(-18 40 30)" fill="none" stroke="#ffe6f6" stroke-opacity=".6" stroke-width="3"><ellipse cx="40" cy="30" rx="36" ry="9"/></g><circle cx="40" cy="30" r="17" fill="#e6b6f0"/><path d="M26 26Q40 32 54 24" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(-18 40 30)" fill="none" stroke="#fff0fa" stroke-opacity=".85" stroke-width="3"><path d="M4 30A36 9 0 0 0 76 30"/></g></svg></i>' +
+    '<i class="dp pj pj2">' + sv('#ffe9a8') + sv('#ffc2e6') + sv('#bfeaff') + '</i>' +
+    '<i class="dp pj pj3">' + cloud('#ffe3f4', .85) + '</i>';
+  const N = '<i class="dp pn pn1"><svg viewBox="0 0 24 56"><path d="M12 0V32" stroke="#c9d6f2" stroke-opacity=".7" stroke-width="1.2"/><g transform="translate(0 30) scale(1)"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z" fill="#cfe0ff"/></g></svg></i>' +
+    '<i class="dp pn pn2"><svg viewBox="0 0 70 60"><g fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".6"><path d="M42 40A24 24 0 0 1 66 16" stroke="#ffb3c7"/><path d="M42 40A19 19 0 0 1 61 21" stroke="#ffe0a3"/><path d="M42 40A14 14 0 0 1 56 26" stroke="#b6e3ff"/></g><path d="M14 36C6 36 4 26 12 24C13 14 27 12 31 20C36 14 48 18 46 28C54 28 55 38 46 38Z" fill="#9fb2d6" fill-opacity=".92"/><g fill="#bcd3ff"><ellipse class="rd" cx="18" cy="44" rx="1.4" ry="2.4"/><ellipse class="rd" style="animation-delay:.7s" cx="30" cy="45" rx="1.4" ry="2.4"/><ellipse class="rd" style="animation-delay:1.4s" cx="41" cy="44" rx="1.4" ry="2.4"/></g></svg></i>' +
+    '<i class="dp pn pn3">' + sv('#ffe3a6') + '</i>';
+  ['g5', 's2', 's3', 's4y', 's4n'].forEach(id => { const d = document.createElement('div'); d.className = 'dprops'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = J + N; $(id).appendChild(d); });
+  const sh = (cls, a) => a.map(([x, y, l, d, c, r]) => '<i class="ss ' + cls + (r ? ' r' : '') + '" style="--x:' + x + ';--y:' + y + ';--l:' + l + ';--d:' + d + ';--c:' + c + '"></i>').join('');
+  const box = document.createElement('div'); box.id = 'dshoot'; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = sh('sj', [['78vw', '4vh', '1s', '11s', '#ffc2e6'], ['95vw', '22vh', '5s', '14s', '#bfeaff'], ['40vw', '2vh', '8s', '16s', '#ffe9a8'], ['12vw', '10vh', '3s', '13s', '#d6c8ff', 1], ['30vw', '34vh', '10s', '15s', '#ffc2e6', 1], ['88vw', '48vh', '6.5s', '12s', '#bfeaff']]) +
+    sh('sn', [['70vw', '6vh', '2s', '19s', '#aac4f0'], ['20vw', '14vh', '9s', '23s', '#aac4f0', 1], ['92vw', '30vh', '14s', '21s', '#c4d6f5']]);
+  document.body.appendChild(box);
+})();
+
+// ===== REVISI 9: Misi 3 melebar saat membaca info planet + kabar pilihan di opsi terakhir =====
+(function () {
+  const g = $('g3'), sync = () => g.classList.toggle('reading', $('pdet').classList.contains('on') || !$('wrapup').hidden);
+  new MutationObserver(sync).observe($('pdet'), {attributes: true, attributeFilter: ['class']});
+  new MutationObserver(sync).observe($('wrapup'), {attributes: true, attributeFilter: ['hidden']});
+})();
+
+// ===== REVISI 10: transisi Misi 4 -> Mendarat =====
+// Roket melesat, lompatan hiperspace (garis bintang dari dingin ke hangat), lalu portal merekah dan menembus ke dunia dreamy.
+function launchWarp() {
+  const toLanding = () => { show('g5'); landingFX(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(toLanding, 1000); return; }
+  const W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  const sr = $('launch-scene').getBoundingClientRect(), X = sr.left + sr.width / 2, Y = sr.top + sr.height * .45;
+  const R = Math.hypot(Math.max(X, W - X), Math.max(Y, H - Y)) * 1.06;
+  const wf = document.createElement('div'); wf.id = 'wf'; wf.setAttribute('aria-hidden', 'true');
+  const cv = document.createElement('canvas'); cv.width = W * dpr; cv.height = H * dpr; wf.appendChild(cv);
+  const pt = document.createElement('div'); pt.className = 'wf-portal';
+  pt.style.cssText = 'width:' + 2 * R + 'px;height:' + 2 * R + 'px;left:' + (X - R) + 'px;top:' + (Y - R) + 'px';
+  wf.appendChild(pt); document.body.appendChild(wf); document.body.classList.add('warping');
+
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.lineCap = 'round';
+  const COOL = [[207, 233, 238], [183, 166, 236], [229, 210, 168], [131, 185, 194]], WARM = [[255, 208, 236], [217, 204, 255], [255, 227, 168], [198, 236, 255]];
+  const P = Array.from({length: 150}, (_, i) => ({a: Math.random() * 6.2832, r: Math.random() * .3 * R, v: .55 + Math.random() * .9, w: .8 + Math.random() * 1.5, k: i % 4}));
+  const DUR = 1800; let t0 = 0, last = 0, raf = 0, alive = true;
+  const draw = now => {
+    if (!alive) return; raf = requestAnimationFrame(draw);
+    if (!t0) { t0 = last = now; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const tt = Math.min(1, (now - t0) / DUR), s = Math.pow(tt, 2.3), warm = Math.max(0, Math.min(1, (tt - .35) / .55));
+    c.clearRect(0, 0, W, H);
+    const gr = c.createRadialGradient(X, Y, 0, X, Y, R * .55 * s + 1);
+    gr.addColorStop(0, 'rgba(255,236,250,' + (.5 * s).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,236,250,0)');
+    c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    for (const p of P) {
+      p.r += p.v * (.05 + s * 2.6) * R * dt;
+      const len = (3 + s * R * .32) * p.v;
+      if (p.r - len > R) { p.r = Math.random() * .08 * R; p.a = Math.random() * 6.2832; }
+      const co = COOL[p.k].map((v, j) => Math.round(v + (WARM[p.k][j] - v) * warm)), cs = Math.cos(p.a), sn = Math.sin(p.a);
+      const al = Math.min(1, (.12 + s * 1.1) * Math.min(1, p.r / (R * .12)));
+      c.strokeStyle = 'rgba(' + co + ',' + al.toFixed(3) + ')'; c.lineWidth = p.w * (1 + s * .9);
+      c.beginPath(); c.moveTo(X + cs * Math.max(0, p.r - len), Y + sn * Math.max(0, p.r - len)); c.lineTo(X + cs * p.r, Y + sn * p.r); c.stroke();
+    }
+  };
+  setTimeout(() => { wf.classList.add('go'); raf = requestAnimationFrame(draw); try { sfx.warp(); } catch (e) {} }, 300);
+  setTimeout(() => $('g4').classList.add('wf-out'), 650);
+  setTimeout(() => wf.classList.add('bloom'), 1250);
+  setTimeout(() => { toLanding(); $('g4').classList.remove('wf-out'); wf.classList.add('out'); }, 2100);
+  setTimeout(() => { alive = false; cancelAnimationFrame(raf); wf.remove(); document.body.classList.remove('warping'); }, 3200);
+}
+
+</script>
+</body>
+</html>
